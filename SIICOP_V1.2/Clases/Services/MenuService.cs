@@ -1,4 +1,5 @@
 ﻿
+using SIICOP_V1._2.Clases.Services.Menus;
 using SIICOP_V1._2.Constantes;
 using SIICOP_V1._2.Models;
 using SIICOP_V1._2.Servicios.Menus;
@@ -33,7 +34,7 @@ namespace SIICOP_V1._2.Servicios
 
             if (roles.Contains(RolesSistema.Administrador))
             {
-                cards.AddRange(MenuSysAdmin.Obtener());
+                cards.AddRange(MenuAdministrador.Obtener());
             }
 
             if (roles.Contains(RolesSistema.CapDGPVI))

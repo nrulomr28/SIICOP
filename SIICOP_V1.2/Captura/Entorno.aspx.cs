@@ -14,13 +14,11 @@ namespace SIICOP_V1._2.Captura
             Session["programasID"] = 0; // temporal
             EnviarDatos(2);
         }
-
         protected void btnComunitario_Click(object sender, EventArgs e)
         {
             Session["programasID"] = 0; // temporal
             EnviarDatos(1);
         }
-
         protected void EnviarDatos(int valor)
         {
             RedirectHelper.Redirect(this.Response, $"~/Captura/CapturaReporteActividades.aspx?ValorEntorno={valor}");

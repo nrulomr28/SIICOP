@@ -17,12 +17,10 @@ namespace SIICOP_V1._2.Inicio
         {
 
         }
-
         protected void Login_LoggedIn(object sender, EventArgs e)
         {
 
         }
-
         /*
         protected void Login_Authenticate(object sender, AuthenticateEventArgs e)
         {
@@ -91,7 +89,7 @@ namespace SIICOP_V1._2.Inicio
                     return;
                 }
 
-          /*    if (UsuarioTieneSesionActiva(Login.UserName))
+                /*    if (UsuarioTieneSesionActiva(Login.UserName))
                 {
                     e.Authenticated = false;
                     Login.FailureText = "El usuario ya tiene una sesión activa en otro navegador o dispositivo. Cierre esa sesión primero.";
@@ -138,7 +136,7 @@ namespace SIICOP_V1._2.Inicio
             }
         }
 
-    /*  private bool UsuarioTieneSesionActiva(string userName)
+        /*  private bool UsuarioTieneSesionActiva(string userName)
         {
             var sesionesActivas = HttpContext.Current.Application["SesionesActivas"] as Dictionary<string, string>;
             if (sesionesActivas == null)
@@ -165,7 +163,7 @@ namespace SIICOP_V1._2.Inicio
         }
 
         */
-
+  
 
         /*  protected void Login_Authenticate(
          object sender,

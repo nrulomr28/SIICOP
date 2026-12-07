@@ -2062,7 +2062,10 @@
     <Content Include="sysadmin\ControlRoles.aspx" />
     <Content Include="sysadmin\ControlUser.aspx" />
     <Content Include="sysadmin\ErrorLog.aspx" />
-    <Content Include="sysadmin\Cambiar_Contrasena.aspx" />
+    <Content Include="Legacy\sysadmin\Cambiar_Contrasena.aspx" />
+    <Content Include="sysadmin\Indicadores.aspx" />
+    <Content Include="sysadmin\Municipios.aspx" />
+    <Content Include="sysadmin\Programas.aspx" />
     <Content Include="TotalAccionesBeneficiados.aspx" />
     <Content Include="ViewSwitcher.ascx" />
     <Content Include="Legacy\VistasReportes\C4\Vista_de_datos_de_actividades_C4.aspx" />
@@ -2790,12 +2793,33 @@
     <Compile Include="sysadmin\ErrorLog.aspx.designer.cs">
       <DependentUpon>ErrorLog.aspx</DependentUpon>
     </Compile>
-    <Compile Include="sysadmin\Cambiar_Contrasena.aspx.cs">
+    <Compile Include="Legacy\sysadmin\Cambiar_Contrasena.aspx.cs">
       <DependentUpon>Cambiar_Contrasena.aspx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>
     </Compile>
-    <Compile Include="sysadmin\Cambiar_Contrasena.aspx.designer.cs">
+    <Compile Include="Legacy\sysadmin\Cambiar_Contrasena.aspx.designer.cs">
       <DependentUpon>Cambiar_Contrasena.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="sysadmin\Indicadores.aspx.cs">
+      <DependentUpon>Indicadores.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="sysadmin\Indicadores.aspx.designer.cs">
+      <DependentUpon>Indicadores.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="sysadmin\Municipios.aspx.cs">
+      <DependentUpon>Municipios.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="sysadmin\Municipios.aspx.designer.cs">
+      <DependentUpon>Municipios.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="sysadmin\Programas.aspx.cs">
+      <DependentUpon>Programas.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="sysadmin\Programas.aspx.designer.cs">
+      <DependentUpon>Programas.aspx</DependentUpon>
     </Compile>
     <Compile Include="TotalAccionesBeneficiados.aspx.cs">
       <DependentUpon>TotalAccionesBeneficiados.aspx</DependentUpon>

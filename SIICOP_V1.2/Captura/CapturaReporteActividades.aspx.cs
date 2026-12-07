@@ -31,70 +31,6 @@ namespace SIICOP_V1._2.Captura
         public enum AccionExpediente { Creacion, Edicion, Visualizacion }
         private readonly CatalogoService _catalogoService = new CatalogoService();
 
-        /* 
-         protected void Page_Load(object sender, EventArgs e)
-         {
-
-
-               if (!UsuarioTieneAcceso())
-               {
-                   RedirigirInicio();
-                   return;
-               }
-
-               programasID = Convert.ToInt32(Session["programasID"]);
-
-               if (programasID == 0)
-               {
-                   PanelCoordinacion.Visible = false;
-                   PanelMunicipiosPrioritarios.Visible = false;
-                   PanelRAVI.Visible = false;
-
-               }
-               else
-               {
-                   PanelCoordinacion.Visible = true;
-                   PanelMunicipiosPrioritarios.Visible = true;
-                   PanelRAVI.Visible = true;
-               }
-
-
-               if (!IsPostBack)
-               {
-                   InicializarPagina();
-                   CargarZonas();
-                   CargarMunicipios();
-                   CargarProgramas();
-
-                   string valor = Request.QueryString["ValorEntorno"];
-
-                   if (!string.IsNullOrEmpty(valor))
-                   {
-                       int entornoId = Convert.ToInt32(valor);
-
-                       if (entornoId == 1)
-                       {
-                           CargarEntorno(entornoId);
-                           //CargarEje(entornoId);
-                       }
-                       else if (entornoId == 2)
-                       {
-                           CargarEntorno(entornoId);
-                           //CargarEje(entornoId);
-                       }
-                   }
-                   else
-                   {
-                       Response.Redirect("Entorno.aspx");
-                   }
-
-               }
-
-               ConfigurarPaneles();
-
-           } 
-         */
-
         protected void Page_Load(object sender, EventArgs e)
         {
             if (!UsuarioTieneAcceso())
@@ -109,7 +45,6 @@ namespace SIICOP_V1._2.Captura
             }
             if (!SesionUsuario.EstaAutenticado || SesionUsuario.UsuarioLoggeado == null)
             {
-                // Si la sesión expiró o no hay usuario, redirigir al login
                 RedirectHelper.Redirect(this.Response, "~/Inicio/inicio_sesion.aspx");
                 return;
             }
@@ -124,7 +59,6 @@ namespace SIICOP_V1._2.Captura
                 CargarProgramas();
                 ConfigurarPaneles();
                 CargarRavis();
-
                 string valor = Request.QueryString["ValorEntorno"];
                 if (!string.IsNullOrEmpty(valor))
                 {
@@ -138,8 +72,8 @@ namespace SIICOP_V1._2.Captura
                     {
                         pnlResponsabilidadIndicador.Visible = false;
                         CargarEntorno(entornoId);
-                        //CargarMunicipiosP();   /// CAMBIO POR SOLICITUD DEL AREA 
-                        CargarMunicipios();
+                       // CargarMunicipiosP();
+                        CargarMunicipios();/// CAMBIO POR SOLICITUD DEL AREA 
                     }
                 }
                 else
@@ -147,175 +81,44 @@ namespace SIICOP_V1._2.Captura
                     RedirectHelper.Redirect(this.Response, "Entorno.aspx");
                     return;
                 }
-
                 DeterminarAccion();
             }
         }
 
+        /* 
+        private void ConfigurarPanelesPrograma()
+        {
+                 bool visible = programasID != 0;
+                 PanelCoordinacion.Visible = visible;
+                 PanelMunicipiosPrioritarios.Visible = visible;
+                 PanelRAVI.Visible = visible;
+                 EjeEnlaces.Visible = visible;
 
-
-        /*    protected void Page_Load(object sender, EventArgs e)
-            {          
-                   // Guid idExpediente = Guid.Parse(Session["idExpediente_Accion"].ToString());
-                    if (!UsuarioTieneAcceso())
-                    {
-                        RedirigirInicio();
-                        return;
-                    }
-                    if (!SesionValida())
-                    {
-                        Response.Redirect("~/Captura/Entorno.aspx");
-                        return;
-                    }
-                    programasID = (int)Session["programasID"];
-                    ConfigurarPanelesPrograma();
-                    if (!IsPostBack)
-                    {
-                        InicializarPagina();
-                        CargarZonas();
-                        CargarCordinador();               
-                        CargarProgramas();
-                        ConfigurarPaneles();
-                        CargarRavis();
-                        string valor = Request.QueryString["ValorEntorno"];
-                        if (!string.IsNullOrEmpty(valor))
-                        {
-                            int entornoId = Convert.ToInt32(valor);
-                            if (entornoId == 1)
-
-                            {
-                                CargarEntorno(entornoId);
-                                  CargarMunicipios();
-                            }
-                            else if (entornoId == 2)
-                            {
-                                CargarEntorno(entornoId);
-                                CargarMunicipiosP();
-                            }
-                        }
-                        else
-                        {
-                            Response.Redirect("Entorno.aspx");
-                        }
-
-                    }           
-
-            }
-            */
-        /*
-               protected void Page_Load(object sender, EventArgs e)
-                   {
-                       if (!IsPostBack)
-                       {
-                           if (Session["idExpediente_Accion"] != null && Session["AccionExpediente"] != null)
-                           {
-                               AccionExpediente accion = (AccionExpediente)Session["AccionExpediente"];
-
-                               switch ((int)accion)
-                               {
-                                   case (int)AccionExpediente.Edicion:
-
-                                       Guid idExpediente = (Guid)Session["idExpediente_Accion"];
-
-                                       ViewState["idExpediente_Actual"] = idExpediente;
-                                       ddlMuNICIPIO.DataBind();
-                                       ddlsubprograma.DataBind();
-                                       CargarDatosEdicion(idExpediente);
-                                       lnkbtnGuardar.Visible = true;
-                                       break;
-                               }
-
-                               Session["idExpediente_Accion"] = null;
-                               Session["AccionExpediente"] = null;
-                           }
-                           else
-                           {
-                               string sUsuarioActual = System.Web.Security.Membership.GetUser().UserName;
-                               var a = ctx.Personales.FirstOrDefault(x => x.login == sUsuarioActual);
-
-                               if (a != null)
-                               {
-                                   txtResponsable.Text = string.Format("{0} {1} {2}", a.Nombre, a.paterno, a.materno);
-                                   txtArea.Text = a.AreaTrabajo;
-                               }
-
-                               lnkbtnGuardar.Visible = true;
-                           }
-                       }
-                   }
-
-               */
-        /* private void CargarDatosEdicion(Guid idExped)
-               {
-                   var resultado = (from reporte in ctx.tb_Reporte_Diario
-                                    join datosGral in ctx.TB_DatosGralReporte
-                                    on reporte.idResumenDiario equals datosGral.idResumenDiario
-                                    join DiReport in ctx.tb_DireccionReporte
-                                    on reporte.idResumenDiario equals DiReport.idResumenDiario
-                                    where reporte.idResumenDiario == idExped
-                                    select new
-                                    {
-                                        Reporte = reporte,
-                                        Datos = datosGral,
-                                        Direccion = DiReport
-                                    }).FirstOrDefault();
-
-                   if (resultado != null)
-                   {
-                       txtComentarios.Text = resultado.Reporte.Comentarios;
-
-                       if (resultado.Reporte.Fecha.HasValue)
-                       {
-                           txtFecha.Text = resultado.Reporte.Fecha.Value.ToString("yyyy-MM-dd");
-                       }
-
-                       string idMuni = resultado.Reporte.idMunicipio.ToString();
-                       if (ddlMuNICIPIO.Items.FindByValue(idMuni) != null)
-                       {
-                           ddlMuNICIPIO.SelectedValue = idMuni;
-                       }
-
-                       string idSub = resultado.Reporte.programasID.ToString();
-                       if (ddlsubprograma.Items.FindByValue(idSub) != null)
-                       {
-                           ddlsubprograma.SelectedValue = idSub;
-                       }
-                       var personal = ctx.Personales.FirstOrDefault(p => p.idPersonal == resultado.Reporte.idPersonal);
-                       if (personal != null)
-                       {
-                           txtResponsable.Text = string.Format("{0} {1} {2}", personal.Nombre, personal.paterno, personal.materno);
-                           txtArea.Text = personal.AreaTrabajo;
-                       }
-                   }
-               }
-             */
-
-        /*  private void ConfigurarPanelesPrograma()
-            {
-                // 1. Recuperar el ID de forma segura desde la sesión
-                int idProgramaActual = 0;
-
-                if (Session["programasID"] != null)
-                {
-                    idProgramaActual = Convert.ToInt32(Session["programasID"]);
-                }
-
-
-                bool visible = (idProgramaActual > 0);
-
-                // 3. Aplicar la visibilidad a los paneles
-                if (PanelCoordinacion != null) PanelCoordinacion.Visible = visible;
-                if (PanelMunicipiosPrioritarios != null) PanelMunicipiosPrioritarios.Visible = visible;
-                if (PanelRAVI != null) PanelRAVI.Visible = visible;
-            }
-          */
+            //     bool ver = programasID == 0;
+            //     pnlResponsabilidadIndicador.Visible = ver;
+            //     EjeEnlaces.Visible = ver; 
+                 /// si hay programa          DGPVI
+        }
+       */
 
         private void ConfigurarPanelesPrograma()
         {
-            bool visible = programasID != 0;
-            PanelCoordinacion.Visible = visible;
-            PanelMunicipiosPrioritarios.Visible = visible;
-            PanelRAVI.Visible = visible;
+            string valor = Request.QueryString["ValorEntorno"];
+
+            bool tienePrograma = programasID != 0;
+
+            PanelCoordinacion.Visible = tienePrograma;
+            PanelMunicipiosPrioritarios.Visible = tienePrograma;
+            PanelRAVI.Visible = tienePrograma;
+
+            EjeEnlaces.Visible = !tienePrograma;
+            pnlResponsabilidadIndicador.Visible = !tienePrograma;
+
+            int entornoId = Convert.ToInt32(valor);
+            if (entornoId == 2)
+            {
+                pnlResponsabilidadIndicador.Visible = false;
+            }
         }
 
         private bool UsuarioTieneAcceso()
@@ -336,48 +139,6 @@ namespace SIICOP_V1._2.Captura
             //DeterminarAccion();
         }
 
-        /*  private void ConfigurarPaneles()
-          {
-
-              bool esEstrategia =
-                  Session["ImagenSeleccionada"] != null;
-
-              PanelAccionImplentada.Visible =
-                  esEstrategia;
-
-              PanelListados.Visible =
-                  !esEstrategia;
-          }
-        */
-        /*   private void ConfigurarPaneles()
-           {
-               bool esEstrategia = false;
-               int idProgramaActual = 0;
-
-               if (Session["programasID"] != null)
-               {
-                   idProgramaActual = Convert.ToInt32(Session["programasID"]);
-               }
-
-               bool visible = (idProgramaActual > 0);
-               if (Session["ImagenSeleccionada"] != null && Session["ImagenSeleccionada"].ToString() != "")
-               {
-                   esEstrategia = true;
-               }
-
-               if (PanelAccionImplentada != null)
-               {
-                   PanelAccionImplentada.Visible = esEstrategia;
-               }
-
-               if (PanelListados != null)
-               {
-                   PanelListados.Visible = !esEstrategia;
-               }
-           }
-        */
-
-
 
         private void ConfigurarPaneles()
         {
@@ -389,12 +150,9 @@ namespace SIICOP_V1._2.Captura
                 idProgramaActual = Convert.ToInt32(Session["programasID"]);
             }
             bool visible = idProgramaActual.HasValue && idProgramaActual.Value > 0;
-
             // bool esEstrategia = Session["ImagenSeleccionada"] != null &&
             //    !string.IsNullOrEmpty(Session["ImagenSeleccionada"].ToString());
-
             bool esEstrategia = Session["ImagenSeleccionada"] != null;
-
             //if (PanelAccionImplentada != null)
             //{
             //     PanelAccionImplentada.Visible = esEstrategia;
@@ -404,11 +162,11 @@ namespace SIICOP_V1._2.Captura
                 PanelListados.Visible = visible && !esEstrategia;
                 //PanelAccionImplentada.Visible = esEstrategia;
             }
-
         }
 
         private void RedirigirInicio()
         {
+
             RedirectHelper.Redirect(this.Response, "~/TotalAccionesBeneficiados.aspx");
         }
 
@@ -419,49 +177,13 @@ namespace SIICOP_V1._2.Captura
                             ?? string.Empty;
         }
 
-
         #region ***** DETERMINACION DE LA ACCIÓN DEL REPORTE YA SEA CREAR NUEVO O EDITAR Y LLENAR REPORTE
-        /*   protected void DeterminarAccion()
-           {
-               if (Session["idExpediente_Accion"] != null && Session["AccionExpediente"] != null)
-               {
-                   AccionExpediente accion = (AccionExpediente)Session["AccionExpediente"];
 
-                   switch ((int)accion)
-                   {
-                       /*case (int)AccionExpediente.Creacion:
-                           if (!User.IsInRole("SysAdmin") && !User.IsInRole("Foraneo") && !User.IsInRole("Cap_RVCPZ") && !User.IsInRole("Admin_RVCPZ"))
-                           {
-                               Response.Redirect("~/VistasReportes/vista_Redes_Veracruzanas_en_la_Construccion_de_la_Paz.aspx");
-                           }
-                           break;
-                       */
-        /*          case (int)AccionExpediente.Edicion:
-                           //   CargarDatosEdicion(idExpediente);
-                           expediente_Edicion_Visualizacion();
-                           ddlMuNICIPIO.DataBind();
-                           ddlsubprograma.DataBind();                        
-                           break;                        
-                   }
-               }
-               else
-               {
-                   sUsuarioActual = System.Web.Security.Membership.GetUser().UserName;
-                   var a = ctx.Personales.Where(x => x.login == sUsuarioActual).FirstOrDefault();
-                   txtResponsable.Text = a.Nombre + " " + a.paterno + " " + a.materno;
-                   txtArea.Text = a.AreaTrabajo;
-                   lnkbtnGuardar.Visible = true;
-                   return;
-               }
-               Session["idExpediente_Accion"] = null;
-           }*/
-
-        protected void DeterminarAccion()
+        protected void DeterminarAccion()   /// MODIFICAR O GUARDAR NUEVO 
         {
             if (Session["idExpediente_Accion"] != null && Session["AccionExpediente"] != null)
             {
                 AccionExpediente accion = (AccionExpediente)Session["AccionExpediente"];
-
                 switch ((int)accion)
                 {
                     case (int)AccionExpediente.Edicion:
@@ -496,52 +218,50 @@ namespace SIICOP_V1._2.Captura
 
                     expediente_Llenar(idExpediente);
                 }
-                //   catch (Exception ex)
+
                 catch (Exception)
                 {
 
                 }
             }
         }
-
         protected void expediente_Llenar(Guid idExpediente)
         {
-            // ScriptManager.RegisterClientScriptBlock(this, this.GetType(), "alertMessage", "alert('ESTÁ EN MODO EDICIÓN DEL REPORTE.');", true);
+            //  ScriptManager.RegisterClientScriptBlock(this, this.GetType(), "alertMessage", "alert('ESTÁ EN MODO EDICIÓN DEL REPORTE.');", true);
             this.btnGuardarEdicion.Visible = true;
             this.btnSalir.Visible = true;
             this.HiddenField1cn.Value = idExpediente.ToString();
-
             try
             {
-                var reportesHistorico = ctx.Wv_DatosReportesHistorico.FirstOrDefault(x => x.idResumenDiario == idExpediente);
-
+                var reportesHistorico = ctx.Wv_DatosReportesHistorico.AsNoTracking().
+                    FirstOrDefault(x => x.idResumenDiario == idExpediente);
                 if (reportesHistorico == null)
                 {
                     ScriptManager.RegisterClientScriptBlock(this, this.GetType(), "AlertaNulo", "alert('ERROR: NO existe en la base de datos (Wv_DatosReportesHistorico).');", true);
                     return;
                 }
-
                 //// campos nuevos 
                 string coordinador = reportesHistorico.coordinador ?? "";
-
                 if (!string.IsNullOrEmpty(coordinador) && txtCoordinador.Items.FindByValue(coordinador) != null)
                 {
                     txtCoordinador.SelectedValue = coordinador;
                 }
 
-                string region = reportesHistorico.idzona != null ? reportesHistorico.idzona.ToString() : "0";   /// Region 
+             //   this.txtComision.Text = reportesHistorico.comision ?? "";
 
+                string region = reportesHistorico.idzona != null ? reportesHistorico.idzona.ToString() : "0";   /// Region 
                 if (!string.IsNullOrEmpty(region) && ddlZona.Items.FindByValue(region) != null)
                 {
                     ddlZona.SelectedValue = region;
                 }
 
-                /*    string idcoordinacion = reportesHistorico.id != null ? reportesHistorico.idcoordinacion.ToString() : "0";  // Region estrategia
-                      if (!string.IsNullOrEmpty(region) && ddlCoordinacion.Items.FindByValue(region) != null)
-                      {
-                          ddlCoordinacion.SelectedValue = idcoordinacion;
-                      }
-                */
+            /*
+                string idcoordinacion = reportesHistorico.id != null ? reportesHistorico.idcoordinacion.ToString() : "0";  // Region estrategia
+                if (!string.IsNullOrEmpty(region) && ddlCoordinacion.Items.FindByValue(region) != null)
+                {
+                     ddlCoordinacion.SelectedValue = idcoordinacion;
+                }
+            */
 
                 string munprioritario = reportesHistorico.mpio_prioritario != null ? reportesHistorico.mpio_prioritario.ToString() : "0";
                 if (!string.IsNullOrEmpty(munprioritario) && ddlMunicipioPrioritario.Items.FindByValue(munprioritario) != null)
@@ -562,7 +282,7 @@ namespace SIICOP_V1._2.Captura
                 }
 
                 string Pobindigena = reportesHistorico.mpio_indigena != null ? reportesHistorico.mpio_indigena.ToString() : "0";
-                if (!string.IsNullOrEmpty(colPrioritaria) && ddlColoniaPrioritaria.Items.FindByValue(colPrioritaria) != null)
+                if (!string.IsNullOrEmpty(Pobindigena) && ddlMunicipioIndigena.Items.FindByValue(Pobindigena) != null)
                 {
                     ddlMunicipioIndigena.SelectedValue = Pobindigena;
                 }
@@ -587,10 +307,9 @@ namespace SIICOP_V1._2.Captura
                 this.txmujeres.Value = reportesHistorico.mujeres != 0 ? reportesHistorico.mujeres.ToString() : "0";
                 this.txtatendiosH.Text = reportesHistorico.TotalHombresAtendidos != 0 ? reportesHistorico.TotalHombresAtendidos.ToString() : "0";
                 this.txtatendiosM.Text = reportesHistorico.TotalMujeresAtendidas != 0 ? reportesHistorico.TotalMujeresAtendidas.ToString() : "0";
-                // this.txtInstitucionesParticipantes.Text = reportesHistorico.inst_participantes ?? "";               
-                this.txtNumAccciones.Text = reportesHistorico.NumAcciones != 0 ? reportesHistorico.NumAcciones.ToString() : "0";
+                this.txtInstitucionesParticipantes.Text = reportesHistorico.inst_participantes ?? "";
+                //  this.txtNumAccciones.Text = reportesHistorico.NumAcciones != 0 ? reportesHistorico.NumAcciones.ToString() : "0";   /// se  quito el campo 
                 string lugaresc = reportesHistorico.NombreLugar_Escuela != null ? reportesHistorico.NombreLugar_Escuela.Trim() : "";    /// LUGAR DONDE SE REALIZO LA ACTIVDAD
-
                 if (!string.IsNullOrEmpty(lugaresc) && ddlnombreescuela.Items.FindByValue(lugaresc) != null)
                 {
                     ddlnombreescuela.SelectedValue = lugaresc;
@@ -600,7 +319,6 @@ namespace SIICOP_V1._2.Captura
                 {
                     ddlNivel.SelectedValue = nivel;
                 }
-
                 string ambito = reportesHistorico.Ambito != null ? reportesHistorico.Ambito.ToString() : "0";   ///// ENTORNO EDUCATIVO O COMUNITARIO
                 if (!string.IsNullOrEmpty(ambito) && ddlAmbito.Items.FindByValue(ambito) != null)
                 {
@@ -627,7 +345,8 @@ namespace SIICOP_V1._2.Captura
                     ddlIndicador.SelectedValue = indicadorid.ToString();
                 }
 
-                //this.txtTemaImpartido.Text = reportesHistorico.tema_impartido.ToString();
+                this.txtTemaImpartido.Text =
+                            reportesHistorico?.tema_impartido?.ToString() ?? string.Empty;
 
                 int subId = reportesHistorico.subprogramaId ?? 0; // subprograma 
                 if (subId != 0 && ddlsubprograma.Items.FindByValue(subId.ToString()) != null)
@@ -635,11 +354,12 @@ namespace SIICOP_V1._2.Captura
                     ddlsubprograma.SelectedValue = subId.ToString();
                     CargarAcciones(subId);
                 }
-                //  string subId = reportesHistorico.subprogramaId != 0 ? reportesHistorico.subprogramaId.ToString() : "0";
-                //if (ddlsubprograma.Items.FindByValue(subId) != null) ddlsubprograma.SelectedValue = subId;
+
+            //  string subId = reportesHistorico.subprogramaId != 0 ? reportesHistorico.subprogramaId.ToString() : "0";
+             // if (ddlsubprograma.Items.FindByValue(subId) != null) ddlsubprograma.SelectedValue = subId;
 
                 int accionId = reportesHistorico.AccionesID ?? 0;
-                //  if (ddlAcciones.Items.FindByValue(accionId) != null) ddlAcciones.SelectedValue = accionId;
+            //  if (ddlAcciones.Items.FindByValue(accionId) != null) ddlAcciones.SelectedValue = accionId;
                 if (accionId != 0 && ddlAcciones.Items.FindByValue(accionId.ToString()) != null)
                 {
                     ddlAcciones.SelectedValue = accionId.ToString();
@@ -647,18 +367,10 @@ namespace SIICOP_V1._2.Captura
                 }
 
                 string subaccion = reportesHistorico.accion_implementada != null ? reportesHistorico.accion_implementada.Trim() : "";
-                if (!string.IsNullOrEmpty(coordinador) && ddlSubAcciones.Items.FindByValue(subaccion) != null)
+                if (!string.IsNullOrEmpty(subaccion) && ddlSubAcciones.Items.FindByValue(subaccion) != null)
                 {
                     ddlSubAcciones.SelectedValue = subaccion;
                 }
-
-
-                //   string planteldiag = reportesHistorico.plantel_diagnosticado != null ? reportesHistorico.plantel_diagnosticado.ToString() : "0";
-                //   if (!string.IsNullOrEmpty(planteldiag) && ddlPlantelDiagnosticado.Items.FindByValue(planteldiag) != null)
-                //   {
-                //        ddlPlantelDiagnosticado.SelectedValue = planteldiag;
-                //    }
-
 
                 string planteldiag = reportesHistorico.plantel_diagnosticado == true ? "1" :
                          (reportesHistorico.plantel_diagnosticado == false ? "0" : "");
@@ -668,13 +380,6 @@ namespace SIICOP_V1._2.Captura
                     ddlPlantelDiagnosticado.SelectedValue = planteldiag;
                 }
 
-                //   string casosRavi = reportesHistorico.casos_ravi != null ? reportesHistorico.casos_ravi.ToString() : "0";
-
-                ///   if (!string.IsNullOrEmpty(casosRavi) && ddlCasosRavi.Items.FindByValue(casosRavi) != null)
-                //   {
-                //       ddlCasosRavi.SelectedValue = casosRavi;
-                //    }
-
                 string casosRavi = reportesHistorico.casos_ravi == true ? "1" :
                          (reportesHistorico.casos_ravi == false ? "0" : "");
 
@@ -683,18 +388,23 @@ namespace SIICOP_V1._2.Captura
                     ddlCasosRavi.SelectedValue = casosRavi;
                 }
 
-
-
-
                 string nocasosravi = reportesHistorico.nocasos_ravi != null ? reportesHistorico.nocasos_ravi.ToString() : "0";
                 if (!string.IsNullOrEmpty(nocasosravi) && txtNoCasosRavi.Items.FindByValue(nocasosravi) != null)
                 {
                     txtNoCasosRavi.SelectedValue = nocasosravi;
                 }
 
-                this.txtDirigidoA.Text = reportesHistorico.dirigido.ToString();
-                this.txtGiroComercio.Text = reportesHistorico.giro_comercios.ToString();
+                this.txtDirigidoA.Text =
+                reportesHistorico.dirigido?.ToString() ?? "";
 
+                this.txtGiroComercio.Text =
+                    reportesHistorico.giro_comercios?.ToString() ?? "";
+
+                this.txtTotalAccionesRAVI.Text =
+                    Convert.ToString(reportesHistorico.total_acciones_ravi);
+
+                this.txtSegurichat.Text =
+                    Convert.ToString(reportesHistorico.segurichat);
 
                 string acciones_dgpvi = reportesHistorico.no_acciones_dgpvi != null ? reportesHistorico.no_acciones_dgpvi.ToString() : "0";
                 if (!string.IsNullOrEmpty(acciones_dgpvi) && ddlNoaccionesDGPVI.Items.FindByValue(acciones_dgpvi) != null)
@@ -708,8 +418,7 @@ namespace SIICOP_V1._2.Captura
                     ddlNoAccionesInstitucionales.SelectedValue = acciones_institu;
                 }
 
-                this.txtTotalAccionesRAVI.Text = reportesHistorico.total_acciones_ravi.ToString();
-
+                //   this.txtTotalAccionesRAVI.Text = reportesHistorico.total_acciones_ravi.ToString();
                 string ofre_segurichat = reportesHistorico.ofrecieron_segurichat == true ? "1" :
                          (reportesHistorico.ofrecieron_segurichat == false ? "0" : "");
 
@@ -718,9 +427,7 @@ namespace SIICOP_V1._2.Captura
                     ddlOfrecioSegurichat.SelectedValue = ofre_segurichat;
                 }
 
-
-                this.txtSegurichat.Text = reportesHistorico.segurichat.ToString();
-
+                //  this.txtSegurichat.Text = reportesHistorico.segurichat.ToString();
                 var direccionReporte = ctx.tb_DireccionReporte.FirstOrDefault(t => t.idResumenDiario == idExpediente);
                 if (direccionReporte != null)
                 {
@@ -728,47 +435,56 @@ namespace SIICOP_V1._2.Captura
                     this.longi.Value = direccionReporte.Longitud ?? "";
                     this.route.Value = direccionReporte.calle ?? "";
                     this.colony.Value = direccionReporte.coloni ?? "";
-
                     string muniId = direccionReporte.MunicipioID.ToString().Trim();
                     if (ddlMuNICIPIO.Items.FindByValue(muniId) != null)
                     {
                         ddlMuNICIPIO.SelectedValue = muniId;
                         CargarLocalidades(direccionReporte.MunicipioID.Value);
                     }
-
                     string locId = direccionReporte.LocalidadID != null ? direccionReporte.LocalidadID.ToString() : "0";
                     if (ddlLocalidad.Items.FindByValue(locId) != null) ddlLocalidad.SelectedValue = locId;
 
-                    // ScriptManager.RegisterStartupScript(this, this.GetType(), "VerDireccionMapa", "VerDireccionMapa();", true);   
-                    ///// no se donde esta la funcion
+                    int idColonia = reportesHistorico.ColoniaPrioridadID ?? 0;     /////  Colonia Prioritaria
+                    if (idColonia != 0 && ddlColoniaNombre.Items.FindByValue(idColonia.ToString()) != null)
+                    {
+                        ddlColoniaNombre.SelectedValue = idColonia.ToString();
+                    }
                 }
 
                 var datosGralReporte = ctx.TB_DatosGralReporte.FirstOrDefault(t => t.idResumenDiario == idExpediente);
                 if (datosGralReporte != null)
                 {
-                    this.txtLugarActividad.Text = datosGralReporte.NombreLugar_Escuela ?? "";
-
-                    //this.txtnombrecontacto.Text = datosGralReporte.NombreContacto ?? "";
-                    //this.txtTelefono.Text = datosGralReporte.telcel ?? "";
+                    this.txtLugarActividad.Text = datosGralReporte.LugarActividad ?? "";   ///nuevo campo 
+                    this.txtnombrecontacto.Text = datosGralReporte.NombreContacto ?? "";
+                    this.txtTelefono.Text = datosGralReporte.telcel ?? "";
                 }
 
                 // ScriptManager.RegisterClientScriptBlock(this, this.GetType(), "Exito", "alert('¡Datos cargados correctamente en pantalla!');", true);
             }
+            /*   catch (Exception ex)
+               {
+                   string error = ex.Message.Replace("'", "").Replace("\r", "").Replace("\n", "");
+                   ScriptManager.RegisterClientScriptBlock(this, this.GetType(), "ErrorLlenado", $"alert('ERROR EN EL CÓDIGO AL LLENAR:\\n\\n{error}');", true);
+               }
+            */
             catch (Exception ex)
             {
-                string error = ex.Message.Replace("'", "").Replace("\r", "").Replace("\n", "");
-                ScriptManager.RegisterClientScriptBlock(this, this.GetType(), "ErrorLlenado", $"alert('ERROR EN EL CÓDIGO AL LLENAR:\\n\\n{error}');", true);
+                string detalle = ex.ToString();
+
+                System.Diagnostics.Debug.WriteLine(detalle);
+
+                ScriptManager.RegisterStartupScript(
+                    this,
+                    this.GetType(),
+                    "ErrorLlenado",
+                    $"alert('{HttpUtility.JavaScriptStringEncode(detalle)}');",
+                    true);
             }
         }
-
-
-
         #endregion
 
         #region ****** SELECT DATABOUND PARA LOS DDL
         #region**** ACCIONES DE LOS DROP PARA PONER LEYENDA DE SeleccioneR
-
-
 
         #endregion
         protected void ddlAmbito_SelectedIndexChanged(object sender, EventArgs e)
@@ -788,7 +504,6 @@ namespace SIICOP_V1._2.Captura
             //    ddlEje.Items.Clear();
             //    ddlEje.Items.Insert(0, new ListItem("-- Seleccione localidad --", "0"));
             //}
-
             if (entornoId == 2)   // entorno escolar
             {
                 PanelEscuela.Visible = true;
@@ -818,9 +533,6 @@ namespace SIICOP_V1._2.Captura
         #endregion
 
         #region *** BOTON PARA GUARDAR LA ACTIVIDAD
-
-
-
         protected void lnkbtnGuardar_Click(object sender, EventArgs e)
         {
             programasID = Session["programasID"] as int?;
@@ -829,7 +541,6 @@ namespace SIICOP_V1._2.Captura
             if (!ValidarFormulario(out errores))
             {
                 lblValidacionesTxt.Text = errores;
-
                 ScriptManager.RegisterStartupScript(this, this.GetType(), "ModalError", "openModalvalidador();", true);
                 return;
             }
@@ -837,32 +548,6 @@ namespace SIICOP_V1._2.Captura
             ScriptManager.RegisterStartupScript(this, this.GetType(), "ModalExito", "openGuardadoExito();", true);
         }
 
-        /* protected void lnkbtnGuardar_Click(object sender, EventArgs e)
-         {
-             programasID = Session["programasID"] as int?;
-             string errores;
-
-             if (!ValidarFormulario(out errores))
-             {
-                 // 1. Asigna el texto de errores al Label dentro del modal
-                 lblValidacionesTxt.Text = errores;
-
-              // 2. Inyecta el script para mostrar el modal de errores
-             //    ScriptManager.RegisterStartupScript(this, this.GetType(), "exampleModal",
-            //         "openModalvalidador();", true);
-            //   return;
-
-                 ScriptManager.RegisterStartupScript(this,this.GetType(),   "Pop",
-                     "Sys.Application.add_load(function() { openModalvalidador(); });",
-                     true);
-                 return;
-             }
-             GuardarReporte();
-
-             // 3. Si todo salió bien, inyecta el script para el modal de éxito
-             ScriptManager.RegisterStartupScript(this, this.GetType(), "abrirModalExito",
-                 "openGuardadoExito();", true);
-         }*/
 
         private void GuardarReporte()
         {
@@ -916,15 +601,7 @@ namespace SIICOP_V1._2.Captura
                 Session["ImagenSeleccionada"] = null;
                 Session["programasID"] = null;
             }
-            /*  catch (Exception ex)
-              {
-                  ScriptManager.RegisterClientScriptBlock(
-                      this,
-                      GetType(),
-                      "alertMessage",
-                      "alert('ERROR AL GUARDAR EL REGISTRO')",
-                      true);
-              }*/
+
 
             catch (Exception ex)
             {
@@ -933,7 +610,6 @@ namespace SIICOP_V1._2.Captura
                 {
                     errorReal = errorReal.InnerException;
                 }
-
 
                 string mensajeError = errorReal.Message
                     .Replace("'", "\\'")
@@ -954,10 +630,7 @@ namespace SIICOP_V1._2.Captura
                 {
                     rastroError = rastroError.Substring(0, 300) + "...";
                 }
-
-
                 string scriptAlerta = $"alert('ERROR AL GUARDAR:\\n\\nDetalle: {mensajeError}\\n\\nLugar del error: {rastroError}');";
-
                 ScriptManager.RegisterClientScriptBlock(
                     this,
                     GetType(),
@@ -982,13 +655,17 @@ namespace SIICOP_V1._2.Captura
                     ? ""
                     : txtCoordinador.Text.Trim();
 
+         /*   reporte.comision =
+                string.IsNullOrWhiteSpace(txtComision.Text)
+                ? ""
+                : txtComision.Text.Trim();
+         */
             reporte.idzona =
                 int.TryParse(
                     ddlZona.SelectedValue,
                     out var zona)
                     ? zona
                     : (int?)null;
-
             reporte.idcoordinacion =
                 int.TryParse(
                     ddlCoordinacion.SelectedValue,
@@ -1015,10 +692,10 @@ namespace SIICOP_V1._2.Captura
                     : Convert.ToInt32(
                         ddlAcciones.SelectedValue);
 
-            //     reporte.accion_implementada =
-            //              string.IsNullOrEmpty(ddlSubAcciones.Text)
+     //     reporte.accion_implementada =
+ //              string.IsNullOrEmpty(ddlSubAcciones.Text)
             //                  ? ""
-            //                   : ddlSubAcciones.Text.Trim();    /// SUBACCIONES 
+            //      : ddlSubAcciones.Text.Trim();    /// SUBACCIONES 
 
 
             reporte.descripcion_actividad =
@@ -1032,23 +709,17 @@ namespace SIICOP_V1._2.Captura
             reporte.seguimiento =
                 txtSeguimiento.Text
                     .ToUpper();
-
             CalcularBeneficiarios();
-
             reporte.TotalHombresAtendidos =
                 nino + padresH;
-
             reporte.TotalMujeresAtendidas =
                 nina + padresM;
-
             reporte.total_atendidos =
                 reporte.TotalHombresAtendidos +
                 reporte.TotalMujeresAtendidas;
-
             reporte.capturaAPP = "NO";
             reporte.DelegacionOcoonurbacion =
                 coordinacion;
-
             return reporte;
         }
 
@@ -1058,10 +729,8 @@ namespace SIICOP_V1._2.Captura
             return new tb_DireccionReporte
             {
                 idResumenDiario = idResumen,
-
                 Latitud = lati.Value,
                 Longitud = longi.Value,
-
                 calle = route.Value ?? "",
                 coloni = colony.Value ?? "",
 
@@ -1073,8 +742,11 @@ namespace SIICOP_V1._2.Captura
                     Convert.ToInt32(
                         ddlLocalidad.SelectedValue),
 
-                mpio_prioritario =
+                ColoniaPrioridadID =
+                 Convert.ToInt32(
+                        ddlColoniaNombre.SelectedValue),     /// ID DE LA COLONIA PRIORITARIA 
 
+                mpio_prioritario =
                     ddlMunicipioPrioritario.SelectedValue == "True",
 
                 mpio_homicidio =
@@ -1098,20 +770,17 @@ namespace SIICOP_V1._2.Captura
             {
                 idResumenDiario = idResumen,
 
-                NombreLugar_Escuela =
-                    ddlnombreescuela.SelectedValue,
+                NombreLugar_Escuela = ddlnombreescuela.SelectedValue,
+                LugarActividad = txtLugarActividad.Text.ToUpper(),   // se agrego el campo para el lugar de actividad      
+                                                                     //  NumAcciones = string.IsNullOrWhiteSpace(txtNumAccciones.Text)
+                                                                     //                  ? (int?)null
+                                                                     //                  : Convert.ToInt32(txtNumAccciones.Text),
 
-                NumAcciones = string.IsNullOrWhiteSpace(txtNumAccciones.Text)
-                             ? (int?)null
-                             : Convert.ToInt32(txtNumAccciones.Text),
-
-                //NombreContacto =
-                //txtnombrecontacto.Text.ToUpper(),
-                //telcel = txtTelefono.Text,
-
+                NombreContacto =
+              txtnombrecontacto.Text.ToUpper(),
+                telcel = txtTelefono.Text,
                 ClavePlantel =
                     txtclave.Text.ToUpper(),
-
                 Nivel =
                     ddlNivel.SelectedValue,
 
@@ -1146,11 +815,11 @@ namespace SIICOP_V1._2.Captura
                 plantel_diagnosticado =
                     ddlPlantelDiagnosticado.SelectedValue == "1",
 
-                //inst_participantes =
-                //    txtInstitucionesParticipantes.Text.ToUpper(),
+                inst_participantes =
+                    txtInstitucionesParticipantes.Text.ToUpper(),
 
-                //tema_impartido =
-                //    txtTemaImpartido.Text.ToUpper(),
+                tema_impartido =
+                    txtTemaImpartido.Text.ToUpper(),
 
                 casos_ravi =
                     ddlCasosRavi.SelectedValue == "1",
@@ -1172,6 +841,7 @@ namespace SIICOP_V1._2.Captura
                         out var dgpvi)
                         ? dgpvi
                         : (int?)null,
+
                 no_acciones_institucionales =
                     int.TryParse(
                         ddlNoAccionesInstitucionales.SelectedValue,
@@ -1191,13 +861,6 @@ namespace SIICOP_V1._2.Captura
 
                 segurichat =
                     txtSegurichat.Text.ToUpper(),
-
-
-                /*  ResponsabilidadId = Convert.ToInt32(
-                          ddlResponsabilidad.SelectedValue),
-                  IndicadorId = Convert.ToInt32(
-                          ddlIndicador.SelectedValue)
-               */
 
                 ResponsabilidadId = int.TryParse(ddlResponsabilidad.SelectedValue, out var resId)
                             ? resId
@@ -1241,7 +904,6 @@ namespace SIICOP_V1._2.Captura
                 (nino + padresH) +
                 (nina + padresM);
         }
-
 
         private void RegistrarAuditoria(
         Guid idResumen)
@@ -1291,7 +953,6 @@ namespace SIICOP_V1._2.Captura
                 fileName =
                     Path.GetFileName(
                         postedFile.FileName);
-
                 contentType =
                     postedFile.ContentType;
 
@@ -1569,63 +1230,7 @@ namespace SIICOP_V1._2.Captura
                 true);
         }
 
-        /* private void MostrarErrores(string mensaje)
-            {
-                lblValidacionesTxt.Text = mensaje;
 
-                string scriptCliente = @"
-            $('#exampleModal').removeAttr('aria-hidden'); // Quitamos el atributo conflictivo
-            $('#exampleModal').modal('show');             // Abrimos el modal";
-
-                ScriptManager.RegisterStartupScript(
-                    this,
-                    this.GetType(),
-                    "AbrirValidacion",
-                    scriptCliente,
-                    true);
-            }
-           */
-        /* private void MostrarErrores(string mensaje)
-            {
-                // 1. Asignamos el mensaje al Label
-                lblValidacionesTxt.Text = mensaje;
-
-                // 2. Construimos el script garantizando que se ejecute AL FINAL de la carga
-                string scriptCliente = @"
-            Sys.Application.add_load(function() {
-                // Mostramos el modal directamente de forma segura
-                $('#exampleModal').modal('show');
-
-                // Recalculamos los totales para que no se pierdan
-                if (typeof sumarH === 'function') sumarH();
-                if (typeof sumarM === 'function') sumarM();
-            });";
-
-                // 3. Registramos el script
-                ScriptManager.RegisterStartupScript(
-                    this,
-                    this.GetType(),
-                    "PopValidacionSeguro",
-                    scriptCliente,
-                    true);
-            }*/
-
-
-        /*    private void MostrarErrores(string mensaje)
-            {
-                // 1. Asignar el mensaje al Label
-                lblValidacionesTxt.Text = mensaje;
-
-                // 2. Ejecutar los scripts en el cliente (abrir modal y recalcular sumas reales)
-                string scriptCliente = "openModalvalidador(); sumarH(); sumarM();";
-
-                ScriptManager.RegisterStartupScript(
-                    this.Page,
-                    this.GetType(),
-                    "ScriptValidacion",
-                    scriptCliente,
-                    true);
-            }*/
 
         private Personales ObtenerUsuarioActual()
         {
@@ -1676,7 +1281,6 @@ namespace SIICOP_V1._2.Captura
 
         #region redimensionar_Imagen
         public System.Drawing.Image RedimencionarImagen(System.Drawing.Image ImagenOriginal, int Alto)
-
         {
             var Radio = (double)Alto / ImagenOriginal.Height;
             var nuevoAncho = (int)(ImagenOriginal.Width * Radio);
@@ -1707,9 +1311,7 @@ namespace SIICOP_V1._2.Captura
             padresH = 0;
             padresM = 0;
             TotalA = 0;
-
             int MODE = 0;
-
             try
             {
                 MODE =
@@ -1753,10 +1355,10 @@ namespace SIICOP_V1._2.Captura
             {
                 System.Diagnostics.Debug.WriteLine(ex.ToString());
 
-                // Extraer el error profundo de SQL o Entity Framework
+
                 string mensajeError = ex.Message;
 
-                // Entity Framework suele esconder el error real en las excepciones internas
+
                 if (ex.InnerException != null)
                 {
                     mensajeError += " | Detalle SQL: " + ex.InnerException.Message;
@@ -1766,7 +1368,7 @@ namespace SIICOP_V1._2.Captura
                     }
                 }
 
-                // Limpiar saltos de línea y comillas simples para que no rompan el script de JavaScript
+
                 mensajeError = mensajeError.Replace("'", "\"").Replace("\r", " ").Replace("\n", " ");
 
                 ScriptManager.RegisterClientScriptBlock(
@@ -1794,24 +1396,17 @@ namespace SIICOP_V1._2.Captura
                 {
                     auditoriaGuid =
                         Guid.NewGuid(),
-
                     fecha =
                         DateTime.Now,
-
                     area =
                         txtArea.Text,
-
                     idTipomodificacion = 2,
-
                     PagModificacion =
                         Page.Title,
-
                     Descripcion =
                         "Se editó el registro de reporte de actividades",
-
                     usuario =
                         txtResponsable.Text,
-
                     IdABC =
                         idExpediente.ToString()
                 };
@@ -1823,19 +1418,14 @@ namespace SIICOP_V1._2.Captura
         private void FinalizarEdicion()
         {
             HiddenField1cn.Value = null;
-
             btnGuardarEdicion.Visible =
                 false;
-
             btnSalir.Visible =
                 false;
-
             Session["idExpediente_Accion"] =
                 null;
-
             Session["AccionExpediente"] =
                 null;
-
             ScriptManager.RegisterStartupScript(
                 this,
                 GetType(),
@@ -1908,6 +1498,8 @@ namespace SIICOP_V1._2.Captura
             {
                 MODE = Convert.ToInt32(ddlAmbito.SelectedValue);
                 datosGralReporte.NombreLugar_Escuela = this.ddlnombreescuela.Text == string.Empty ? "" : this.ddlnombreescuela.Text;
+                datosGralReporte.NombreContacto = this.txtnombrecontacto.Text == string.Empty ? "" : this.txtnombrecontacto.Text.ToUpper();
+                datosGralReporte.telcel = this.txtTelefono.Text;
                 datosGralReporte.ClavePlantel = this.txtclave.Text == string.Empty ? "" : this.txtclave.Text.ToUpper();
                 direccionReporte.MunicipioID = new int?(this.ddlMuNICIPIO.SelectedValue == null ? 0 : Convert.ToInt32(this.ddlMuNICIPIO.SelectedValue));
                 datosGralReporte.Nivel = this.ddlNivel.Text == string.Empty ? "" : this.ddlNivel.Text;
@@ -1916,7 +1508,7 @@ namespace SIICOP_V1._2.Captura
                 datosGralReporte.niños = new int?(this.txnino.Value == "" ? 0 : Convert.ToInt32(this.txnino.Value));
                 datosGralReporte.hombres = new int?(this.txhombres.Value == "" ? 0 : Convert.ToInt32(this.txhombres.Value));
                 datosGralReporte.mujeres = new int?(this.txmujeres.Value == "" ? 0 : Convert.ToInt32(this.txmujeres.Value));
-                datosGralReporte.NumAcciones = new int?(this.txtNumAccciones.Text == "" ? 0 : Convert.ToInt32(this.txtNumAccciones.Text));
+                //    datosGralReporte.NumAcciones = new int?(this.txtNumAccciones.Text == "" ? 0 : Convert.ToInt32(this.txtNumAccciones.Text));
                 datosGralReporte.segurichat = this.txtSegurichat.Text == string.Empty ? "" : this.txtSegurichat.Text.ToUpper();
                 datosGralReporte.ofrecieron_segurichat = (this.ddlOfrecioSegurichat.SelectedValue == "1") ? true :
                                                          (this.ddlOfrecioSegurichat.SelectedValue == "0" ? false : (bool?)null);
@@ -1931,7 +1523,7 @@ namespace SIICOP_V1._2.Captura
                 datosGralReporte.plantel_diagnosticado = (this.ddlPlantelDiagnosticado.SelectedValue == "1") ? true :
                                                               (this.ddlPlantelDiagnosticado.SelectedValue == "0" ? false : (bool?)null);
                 datosGralReporte.EjeId = new int?(this.ddlEje.SelectedValue == null ? 0 : Convert.ToInt32(this.ddlEje.SelectedValue));
-                // Atrapamos tanto el nulo/vacío como el "0" explícito
+
                 datosGralReporte.ResponsabilidadId = (string.IsNullOrEmpty(this.ddlResponsabilidad.SelectedValue) || this.ddlResponsabilidad.SelectedValue == "0")
                                                      ? (int?)null
                                                      : Convert.ToInt32(this.ddlResponsabilidad.SelectedValue);
@@ -1946,8 +1538,8 @@ namespace SIICOP_V1._2.Captura
             {
                 TB_DatosGralReporte nuevoDatosGral = new TB_DatosGralReporte();
                 nuevoDatosGral.idResumenDiario = new Guid?(idExpediente);
-                //nuevoDatosGral.NombreContacto = this.txtnombrecontacto.Text == string.Empty ? "" : this.txtnombrecontacto.Text.ToUpper();
-                //nuevoDatosGral.telcel = this.txtTelefono.Text;
+                nuevoDatosGral.NombreContacto = this.txtnombrecontacto.Text == string.Empty ? "" : this.txtnombrecontacto.Text.ToUpper();
+                nuevoDatosGral.telcel = this.txtTelefono.Text;
                 nuevoDatosGral.ClavePlantel = this.txtclave.Text == string.Empty ? "" : this.txtclave.Text.ToUpper();
                 nuevoDatosGral.Ambito = Convert.ToInt32(ddlAmbito.SelectedValue);
                 //nuevoDatosGral.EjeId = Convert.ToInt32(ddlEje.SelectedValue);
@@ -1971,12 +1563,10 @@ namespace SIICOP_V1._2.Captura
                 nuevoDatosGral.dirigido  = this.txtDirigidoA.Text == string.Empty ? "" : this.txtDirigidoA.Text.ToUpper();
                 nuevoDatosGral.nocasos_ravi = new int?(this.txtNoCasosRavi.Text == "" ? 0 : Convert.ToInt32(this.txtNoCasosRavi.Text)); ;
                 nuevoDatosGral.casos_ravi = (this.ddlCasosRavi.SelectedValue == "1") ? true :
-                                                       (this.ddlCasosRavi.SelectedValue == "0" ? false : (bool?)null); 
-               
+                                                       (this.ddlCasosRavi.SelectedValue == "0" ? false : (bool?)null);                
                 nuevoDatosGral.plantel_diagnosticado = (this.ddlPlantelDiagnosticado.SelectedValue == "1") ? true :
                                                        (this.ddlPlantelDiagnosticado.SelectedValue == "0" ? false : (bool?)null);
             */
-
                 // campos nuevos 
                 ctx.TB_DatosGralReporte.Add(nuevoDatosGral);
             }
@@ -2004,7 +1594,6 @@ namespace SIICOP_V1._2.Captura
                                                            (this.ddlMunicipioIndigena.SelectedValue == "False" ? false : (bool?)null);
                 direccionReporte.col_prioritario = (this.ddlColoniaPrioritaria.SelectedValue == "True") ? true :
                                                       (this.ddlColoniaPrioritaria.SelectedValue == "False" ? false : (bool?)null);
-
                 direccionReporte.programa_istmo = (this.ddlProgramaIstmo.SelectedValue == "True") ? true :
                                                      (this.ddlProgramaIstmo.SelectedValue == "False" ? false : (bool?)null);
             }
@@ -2038,12 +1627,10 @@ namespace SIICOP_V1._2.Captura
                 {
                     accionesId = 0;
                 }
-
                 tbReporteDiario.AccionesID = accionesId;
                 tbReporteDiario.fecha = new DateTime?(Convert.ToDateTime(this.txtFecha.Text));
                 tbReporteDiario.subprogramaId = new int?(this.ddlsubprograma.SelectedValue == null ? 0 : Convert.ToInt32(this.ddlsubprograma.SelectedValue));
                 MODE = Convert.ToInt32(ddlAmbito.SelectedValue);
-
                 CalcularBeneficiarios();
                 int Hombres = 0;
                 int Mujeres = 0;
@@ -2092,54 +1679,7 @@ namespace SIICOP_V1._2.Captura
         }
 
 
-        //protected void txtFecha_TextChanged(object sender, EventArgs e)
-        //{
-        //    if (User.IsInRole("SYSADMIN") || User.IsInRole("Administrador"))
-        //    {
-        //        Session["actividades_fuera_tiempo"] = false;
-        //    }
-        //    else
-        //    {
-        //        string fecha = txtFecha.Text;
-        //        string[] commandArgs = fecha.ToString().Split(new char[] { '/' });
-        //        int diaActividad = Convert.ToInt32(commandArgs[0]);
-        //        int mesActividad = Convert.ToInt32(commandArgs[1]);
-        //        int anoacti = Convert.ToInt32(commandArgs[2]);
 
-        //        int mes_actual = DateTime.Now.Month;
-        //        int dia = DateTime.Now.Day;
-        //        int ano = DateTime.Now.Year;
-        //        if (mesActividad < mes_actual)
-
-        //        {
-        //            if (dia <= 4)
-        //            {
-        //                lnkbtnGuardar.Visible = true;
-        //                Session["actividades_fuera_tiempo"] = false;
-
-        //            }
-        //            else
-        //            {
-
-        //                Session["actividades_fuera_tiempo"] = true;
-        //            }
-        //        }
-        //        else
-        //        {
-        //            if (ano == anoacti)
-        //            {
-        //                lnkbtnGuardar.Visible = true;
-        //                Session["actividades_fuera_tiempo"] = false;
-        //            }
-        //            else
-        //            {
-        //                Session["actividades_fuera_tiempo"] = true;
-        //            }
-
-
-        //        }
-        //    }
-        //}
         #endregion
 
 
@@ -2157,7 +1697,7 @@ namespace SIICOP_V1._2.Captura
             }
             catch (Exception ex)
             {
-                // Mostrar mensaje amigable
+
                 lblError.Text = "Ocurrió un error al cargar municipios";
                 lblError.Visible = true;
                 // (opcional) log
@@ -2166,35 +1706,7 @@ namespace SIICOP_V1._2.Captura
 
         }
 
-        private void CargarSubProgramas()
-        {
-            try
-            {
-                var repo = new ProgramaRepository();
 
-                ddlsubprograma.DataSource = repo.ObtenerSubPrograma(programasID);
-                ddlsubprograma.DataTextField = "NombreSubPrograma";   // campo que se muestra
-                ddlsubprograma.DataValueField = "subprogramaId";      // campo valor
-                ddlsubprograma.DataBind();
-
-                ddlsubprograma.Items.Insert(0, new ListItem("-- Seleccione --", "0"));
-
-
-
-                ddlAcciones.Items.Insert(0, new ListItem("-- Seleccione --", "0"));
-                ddlSubAcciones.Items.Insert(0, new ListItem("-- Seleccione --", "0"));
-            }
-
-            catch (Exception ex)
-            {
-                // Mostrar mensaje amigable
-                //lblError.Text = "Ocurrió un error al cargar municipios";
-                //lblError.Visible = true;
-
-                System.Diagnostics.Debug.WriteLine(ex.Message);
-            }
-
-        }
 
 
         private void CargarAcciones(int subprogramaId)
@@ -2202,8 +1714,6 @@ namespace SIICOP_V1._2.Captura
             try
             {
                 var repo = new ProgramaRepository();
-
-
                 ddlAcciones.Items.Clear();
                 ddlSubAcciones.Items.Clear();
                 ddlAcciones.DataSource = repo.ObtenerAcciones(subprogramaId);
@@ -2241,71 +1751,30 @@ namespace SIICOP_V1._2.Captura
         }
 
 
-        private void CargarMunicipios()
-        {
-            try
-            {
-                var repo = new UbicacionRepository();
-
-                ddlMuNICIPIO.DataSource = repo.ObtenerMunicipios();
-                ddlMuNICIPIO.DataTextField = "MUNICIPIO";   // campo que se muestra
-                ddlMuNICIPIO.DataValueField = "MunicipioID";      // campo valor
-                ddlMuNICIPIO.DataBind();
-                ddlMuNICIPIO.Items.Insert(0, new ListItem("-- Seleccione --", "0"));
-            }
-            catch (Exception ex)
-            {
-                System.Diagnostics.Debug.WriteLine(ex.Message);
-            }
-        }
-        private void CargarMunicipiosP()
-        {
-            try
-            {
-                var repo = new UbicacionRepository();
-
-                ddlMuNICIPIO.DataSource = repo.ObtenerMunicipiosPrioridadTodos();
-                ddlMuNICIPIO.DataTextField = "MUNICIPIO";   // campo que se muestra
-                ddlMuNICIPIO.DataValueField = "MunicipioID";      // campo valor
-                ddlMuNICIPIO.DataBind();
-                ddlMuNICIPIO.Items.Insert(0, new ListItem("-- Seleccione --", "0"));
-            }
-            catch (Exception ex)
-            {
-                System.Diagnostics.Debug.WriteLine(ex.Message);
-            }
-        }
 
         private void CargarRavis()
         {
             try
             {
                 var repo = new UbicacionRepository();
-
                 txtNoCasosRavi.DataSource = repo.ObtenerRavis();
                 txtNoCasosRavi.DataTextField = "Num";
-                txtNoCasosRavi.DataValueField = "RaviId";
+                txtNoCasosRavi.DataValueField = "Num";
                 txtNoCasosRavi.DataBind();
-
-                txtNoCasosRavi.Items.Insert(0, new ListItem("-- Seleccione --", "0"));
-
+                // txtNoCasosRavi.Items.Insert(0, new ListItem("-- Seleccione --", "-1"));
                 ddlNoaccionesDGPVI.DataSource = repo.ObtenerRavis();
                 ddlNoaccionesDGPVI.DataTextField = "Num";
-                ddlNoaccionesDGPVI.DataValueField = "RaviId";
+                ddlNoaccionesDGPVI.DataValueField = "Num";
                 ddlNoaccionesDGPVI.DataBind();
-
-                ddlNoaccionesDGPVI.Items.Insert(0, new ListItem("-- Seleccione --", "0"));
-
+                // ddlNoaccionesDGPVI.Items.Insert(0, new ListItem("-- Seleccione --", "-1"));
                 ddlNoAccionesInstitucionales.DataSource = repo.ObtenerRavis();
                 ddlNoAccionesInstitucionales.DataTextField = "Num";
-                ddlNoAccionesInstitucionales.DataValueField = "RaviId";
+                ddlNoAccionesInstitucionales.DataValueField = "Num";
                 ddlNoAccionesInstitucionales.DataBind();
-
-                ddlNoAccionesInstitucionales.Items.Insert(0, new ListItem("-- Seleccione --", "0"));
-
+                //   ddlNoAccionesInstitucionales.Items.Insert(0, new ListItem("-- Seleccione --", "-1"));
             }
             catch (Exception)
-            //catch (Exception ex)
+
             {
 
             }
@@ -2316,17 +1785,15 @@ namespace SIICOP_V1._2.Captura
             try
             {
                 string valor = Request.QueryString["ValorEntorno"];
-
                 int entornoId = Convert.ToInt32(valor);
-
                 List<Cat_Eje> repo = new List<Cat_Eje>();
 
-                if (entornoId == 2 || User.IsInRole("Administrador")) // Escolar y ROL ADMINISTRADOR
+                if (entornoId == 2 || User.IsInRole("Administrador") || User.IsInRole("SysAdmin")) // Escolar y ROL ADMINISTRADOR, SYSADMIN
                 {
                     repo = new EjeRepository().ObtenerEjesPorEntorno(entornoId);
                 }
                 else
-                { // Comunitario
+                {   // Comunitario
                     repo = new EjeRepository().ObtenerEjesPorDependecia(SesionUsuario.UsuarioLoggeado.DependenciaId, entornoId);
                 }
 
@@ -2339,7 +1806,7 @@ namespace SIICOP_V1._2.Captura
                 LimpiarIndicadores();
             }
             catch (Exception)
-            //  catch (Exception ex)
+
             {
             }
         }
@@ -2348,9 +1815,7 @@ namespace SIICOP_V1._2.Captura
         {
             int dependenciaId = (int)SesionUsuario.UsuarioLoggeado.DependenciaId;
             int ejeId = int.Parse(ddlEje.SelectedValue);
-
             List<Cat_ResponsabilidadPrincipal> repo = null;
-
             try
             {
                 if (User.IsInRole("Administrador"))
@@ -2361,7 +1826,6 @@ namespace SIICOP_V1._2.Captura
                 {
                     repo = new ResponsabilidadRepository().ObtenerResponsabilidadPorDependenciaYEje(dependenciaId, ejeId);
                 }
-
                 ddlResponsabilidad.DataSource = repo;
                 ddlResponsabilidad.DataTextField = "DescripcionResponsabilidad";
                 ddlResponsabilidad.DataValueField = "ResponsabilidadId";
@@ -2369,7 +1833,6 @@ namespace SIICOP_V1._2.Captura
                 ddlResponsabilidad.Items.Insert(0, new ListItem("--Seleccione--", ""));
                 ddlResponsabilidad.Enabled = repo.Count > 0;
             }
-            //   catch (Exception ex)
             catch (Exception) { }
         }
 
@@ -2387,8 +1850,8 @@ namespace SIICOP_V1._2.Captura
                 ddlIndicador.Enabled = repo.Count > 0;
             }
             catch (Exception)
-            // catch (Exception ex) 
-            { }
+            {
+            }
         }
 
         private void CargarZonas()
@@ -2401,24 +1864,21 @@ namespace SIICOP_V1._2.Captura
                 ddlZona.DataTextField = "zona";
                 ddlZona.DataValueField = "idzona";
                 ddlZona.DataBind();
-
                 ddlZona.Items.Insert(0, new ListItem("-- Seleccione --", "0"));
             }
             catch (Exception)
-            // catch (Exception ex)
             {
 
             }
 
         }
+
         private void CargarCordinador()
         {
             try
             {
                 var repo = new UbicacionRepository();
-
                 var listaCoordinadores = repo.ObtenerCoord();
-
                 var datosFormateados = listaCoordinadores.Select(c => new
                 {
                     ID = c.CoordinadorId,
@@ -2428,56 +1888,131 @@ namespace SIICOP_V1._2.Captura
                 txtCoordinador.DataTextField = "NombreCompleto";
                 txtCoordinador.DataValueField = "NombreCompleto";
                 txtCoordinador.DataBind();
-
                 txtCoordinador.Items.Insert(0, new ListItem("-- Seleccione --", "0"));
             }
             catch (Exception)
-            //  catch (Exception ex)
+
             {
             }
         }
 
-        protected void ddlMunicipio_SelectedIndexChanged(
-        object sender,
-        EventArgs e)
+        private void CargarMunicipios()
         {
-            int municipioId =
-                int.Parse(
-                    ddlMuNICIPIO.SelectedValue);
+            try
+            {
+                var repo = new UbicacionRepository();
+
+                ddlMuNICIPIO.DataSource = repo.ObtenerMunicipios();
+                ddlMuNICIPIO.DataTextField = "MUNICIPIO";
+                ddlMuNICIPIO.DataValueField = "MunicipioID";
+                ddlMuNICIPIO.DataBind();
+                ddlMuNICIPIO.Items.Insert(
+                    0,
+                    new ListItem("-- Seleccione municipio --", "0"));
+
+                ddlColoniaNombre.Items.Clear();
+                ddlColoniaNombre.Items.Insert(
+                    0,
+                    new ListItem("-- Seleccione colonia --", "0"));
+                ddlColoniaPrioritaria.SelectedValue = "-1";
+                divColoniaPrioritaria.Visible = true;
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Trace.TraceError(ex.ToString());
+
+                lblError.Text = "Error al cargar municipios.";
+                lblError.Visible = true;
+            }
+        }
+
+
+        private void CargarMunicipiosP()
+        {
+            try
+            {
+                var repo = new UbicacionRepository();
+                divColoniaPrioritaria.Visible = true;
+                ddlMuNICIPIO.DataSource = repo.ObtenerMunicipiosPrioridadTodos();
+                ddlMuNICIPIO.DataTextField = "MUNICIPIO";   // campo que se muestra
+                ddlMuNICIPIO.DataValueField = "MunicipioID";      // campo valor
+                ddlMuNICIPIO.DataBind();
+                ddlMuNICIPIO.Items.Insert(0, new ListItem("-- Seleccione --", "0"));
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine(ex.Message);
+            }
+        }
+        protected void ddlMunicipio_SelectedIndexChanged(
+        object sender, EventArgs e)
+        {
+            int.TryParse(
+                ddlMuNICIPIO.SelectedValue,
+                out int municipioId);
+
+            ddlLocalidad.Items.Clear();
+            ddlLocalidad.Items.Insert(
+                0,
+                new ListItem("-- Seleccione localidad --", "0"));
+
+            ddlColoniaNombre.Items.Clear();
+            ddlColoniaNombre.Items.Insert(
+                0,
+                new ListItem("-- Seleccione colonia --", "0"));
+
+            divColoniaPrioritaria.Visible = false;
+            ddlColoniaPrioritaria.SelectedValue = "-1";
 
             if (municipioId > 0)
             {
-                CargarLocalidades(
-                    municipioId);
+                CargarLocalidades(municipioId);
+
+                var repo = new UbicacionRepository();
+
+                bool esPrioritario =
+                    repo.ObtenerMunicipiosPrioridad(municipioId)
+                    ?? false;
+
+                if (esPrioritario)
+                {
+                    CargarColonias(municipioId);
+
+                    divColoniaPrioritaria.Visible =
+                    ddlColoniaNombre.Items.Count > 1;
+
+                    ddlColoniaPrioritaria.SelectedValue =
+                        divColoniaPrioritaria.Visible ? "-1" : "False";
+                }
+                else
+                {
+                    ddlColoniaPrioritaria.SelectedValue = "False";
+                }
             }
-            else
-            {
-                ddlLocalidad.Items.Clear();
-                ddlLocalidad.Items.Insert(
-                    0,
-                    new ListItem(
-                        "-- Seleccione localidad --",
-                        "0"));
-            }
 
-            MostrarMunicipiosPrioridad(
-                municipioId);
-
-            MostrarPoblacionIndigena(
-                municipioId);
-
-            MostrarProgramaISTMO(
-                municipioId);
-
-            MostrarColoniasPrioridad(
-                municipioId);
+            MostrarMunicipiosPrioridad(municipioId);   // CAMPOS DE SI Y NO 
+            MostrarPoblacionIndigena(municipioId);     // CAMPOS DE SI Y NO 
+            MostrarProgramaISTMO(municipioId);         // CAMPOS DE SI Y NO 
         }
 
-        protected void MostrarMunicipiosPrioridad(
+        protected void ddlColoniaNombre_SelectedIndexChanged(
+        object sender, EventArgs e)
+        {
+            bool coloniaSeleccionada =
+                int.TryParse(
+                    ddlColoniaNombre.SelectedValue,
+                    out int coloniaId)
+                && coloniaId > 0;
+
+            ddlColoniaPrioritaria.SelectedValue =
+                coloniaSeleccionada ? "True" : "-1";
+        }
+
+
+        protected void MostrarMunicipiosPrioridad(     /// CAMPOS DE SI Y NO 
         int municipioId)
         {
             var repo = new UbicacionRepository();
-
             AsignarValorBooleano(
                 ddlMunicipioPrioritario,
                 repo.ObtenerMunicipiosPrioridad(
@@ -2485,9 +2020,85 @@ namespace SIICOP_V1._2.Captura
         }
 
 
+
+
+        protected void MostrarColoniasPrioridad(    /// CAMPOS DE SI Y NO 
+        int municipioId)
+        {
+            var repo = new UbicacionRepository();
+            AsignarValorBooleano(
+                ddlColoniaPrioritaria,
+                repo.ObtenerColoniasPrioridad(
+                    municipioId));
+        }
+
+        private void CargarLocalidades(int municipioId)
+        {
+            try
+            {
+                var repo = new UbicacionRepository();
+                var localidades = repo.ObtenerLocalidades(municipioId);
+                ddlLocalidad.DataSource = localidades;
+                ddlLocalidad.DataTextField = "Localidad";
+                ddlLocalidad.DataValueField = "LocalidadID"; // 
+                ddlLocalidad.DataBind();
+                ddlLocalidad.Items.Insert(0, new ListItem("-- Seleccione localidad --", "0"));
+            }
+
+            catch (Exception)
+            {
+                lblError.Text = "Error al cargar localidades";
+                lblError.Visible = true;
+            }
+
+        }
+
+        private void CargarColonias(int municipioId)
+        {
+            try
+            {
+                ddlColoniaNombre.Items.Clear();
+                ddlColoniaNombre.DataSource = null;
+                if (municipioId <= 0)
+                {
+                    ddlColoniaNombre.Items.Insert(
+                        0,
+                        new ListItem("-- Seleccione Colonia --", "0"));
+
+                    ddlColoniaNombre.Enabled = false;
+                    return;
+                }
+
+                var repo = new UbicacionRepository();
+                var colonias = repo.ObtenerColoniasPrioridad2(municipioId);
+                ddlColoniaNombre.DataSource = colonias;
+                ddlColoniaNombre.DataTextField = "colonia";
+                ddlColoniaNombre.DataValueField = "id";
+                ddlColoniaNombre.DataBind();
+                ddlColoniaNombre.Items.Insert(
+                    0,
+                    new ListItem("-- Seleccione Colonia --", "0"));
+                ddlColoniaNombre.SelectedIndex = 0;
+                ddlColoniaNombre.Enabled = colonias.Count > 0;
+                lblError.Visible = false;
+            }
+            catch (Exception ex)
+            {
+                ddlColoniaNombre.Items.Clear();
+                ddlColoniaNombre.Items.Insert(
+                    0,
+                    new ListItem("-- Seleccione Colonia --", "0"));
+                ddlColoniaNombre.Enabled = false;
+                lblError.Text = "Error al cargar colonias.";
+                lblError.Visible = true;
+                System.Diagnostics.Trace.TraceError(ex.ToString());
+            }
+        }
+
+
         private void AsignarValorBooleano(
-            DropDownList ddl,
-            bool? valor)
+        DropDownList ddl,
+        bool? valor)
         {
             if (valor == true)
                 ddl.SelectedValue = "True";
@@ -2498,7 +2109,7 @@ namespace SIICOP_V1._2.Captura
         }
 
         protected void MostrarPoblacionIndigena(
-    int municipioId)
+        int municipioId)
         {
             var repo = new UbicacionRepository();
 
@@ -2520,51 +2131,9 @@ namespace SIICOP_V1._2.Captura
         }
 
 
-        protected void MostrarColoniasPrioridad(
-    int municipioId)
-        {
-            var repo = new UbicacionRepository();
-
-            AsignarValorBooleano(
-                ddlColoniaPrioritaria,
-                repo.ObtenerColoniasPrioridad(
-                    municipioId));
-        }
-
-
-
-
-        private void CargarLocalidades(int municipioId)
-        {
-            try
-            {
-                var repo = new UbicacionRepository();
-
-                var localidades = repo.ObtenerLocalidades(municipioId);
-
-                ddlLocalidad.DataSource = localidades;
-                ddlLocalidad.DataTextField = "Localidad";
-                ddlLocalidad.DataValueField = "LocalidadID"; // o ID si tienes uno
-                ddlLocalidad.DataBind();
-
-                ddlLocalidad.Items.Insert(0, new ListItem("-- Seleccione localidad --", "0"));
-            }
-
-            catch (Exception)
-            {
-                lblError.Text = "Error al cargar localidades";
-                lblError.Visible = true;
-            }
-
-        }
-
-
-
         protected void ddlsubprograma_SelectedIndexChanged(object sender, EventArgs e)
         {
-
             int subprogramaId = int.Parse(ddlsubprograma.SelectedValue);
-
             if (subprogramaId > 0)
             {
                 CargarAcciones(subprogramaId);
@@ -2576,8 +2145,6 @@ namespace SIICOP_V1._2.Captura
                 ddlSubAcciones.Items.Clear();
                 ddlSubAcciones.Items.Insert(0, new ListItem("-- Seleccione --", "0"));
             }
-
-
         }
 
         protected void ddlAcciones_SelectedIndexChanged(object sender, EventArgs e)
@@ -2596,13 +2163,10 @@ namespace SIICOP_V1._2.Captura
 
         }
 
-
-
         protected void ddlZona_SelectedIndexChanged(object sender, EventArgs e)
         {
 
             int zonaId = int.Parse(ddlZona.SelectedValue);
-
             if (zonaId > 0)
             {
                 CargarCoordinacionesPorZona(zonaId);
@@ -2615,12 +2179,10 @@ namespace SIICOP_V1._2.Captura
             try
             {
                 var repo = new UbicacionRepository();
-
                 ddlCoordinacion.DataSource = repo.ObtenerCoordinacionByZona(idZona);
                 ddlCoordinacion.DataTextField = "coordinacion";
                 ddlCoordinacion.DataValueField = "idcoordinacion";
                 ddlCoordinacion.DataBind();
-
                 ddlCoordinacion.Items.Insert(0, new ListItem("-- Seleccione --", "0"));
             }
             catch (Exception ex)
@@ -2658,15 +2220,11 @@ namespace SIICOP_V1._2.Captura
             return val1 + val2;
         }
 
-
-
-
         private void CargarEntorno(int EntornoId)
         {
             try
             {
                 var repo = new EntornoRepository();
-
                 ddlAmbito.DataSource = repo.ObtenerEntorno(EntornoId);
                 ddlAmbito.DataTextField = "Entorno";
                 ddlAmbito.DataValueField = "EntornoId";
@@ -2675,35 +2233,11 @@ namespace SIICOP_V1._2.Captura
                 ddlAmbito.Items.Insert(0, new ListItem("-- Seleccione --", "0"));
             }
             catch (Exception)
-            // catch (Exception ex)
+
             {
 
             }
         }
-
-        //private void CargarEje(int EntornoId)
-        //{
-        //    try
-        //    {
-        //        var repo = new EjeRepository();
-
-        //        var localidades = repo.ObtenerEjesPorDependecia(SesionUsuario.UsuarioLoggeado);
-
-        //        ddlEje.DataSource = localidades;
-        //        ddlEje.DataTextField = "Eje";
-        //        ddlEje.DataValueField = "EjeId";
-        //        ddlEje.DataBind();
-
-        //        ddlEje.Items.Insert(0, new ListItem("-- Seleccione eje --", "0"));
-        //    }
-
-        //    catch (Exception)
-        //    {
-        //        lblError.Text = "Error al cargar eje";
-        //        lblError.Visible = true;
-        //    }
-
-        //}
 
         protected void ddlEje_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -2747,5 +2281,405 @@ namespace SIICOP_V1._2.Captura
 
             ddlIndicador.Enabled = false;
         }
+
+        private void CargarSubProgramas()
+        {
+            try
+            {
+                var repo = new ProgramaRepository();
+
+                ddlsubprograma.DataSource = repo.ObtenerSubPrograma(programasID);
+                ddlsubprograma.DataTextField = "NombreSubPrograma";   // campo que se muestra
+                ddlsubprograma.DataValueField = "subprogramaId";      // campo valor
+                ddlsubprograma.DataBind();
+                ddlsubprograma.Items.Insert(0, new ListItem("-- Seleccione --", "0"));
+                ddlAcciones.Items.Insert(0, new ListItem("-- Seleccione --", "0"));
+                ddlSubAcciones.Items.Insert(0, new ListItem("-- Seleccione --", "0"));
+            }
+
+            catch (Exception ex)
+            {
+
+                //lblError.Text = "Ocurrió un error al cargar municipios";
+                //lblError.Visible = true;
+                System.Diagnostics.Debug.WriteLine(ex.Message);
+            }
+
+        }
     }
 }
+
+
+//protected void txtFecha_TextChanged(object sender, EventArgs e)
+//{
+//    if (User.IsInRole("SYSADMIN") || User.IsInRole("Administrador"))
+//    {
+//        Session["actividades_fuera_tiempo"] = false;
+//    }
+//    else
+//    {
+//        string fecha = txtFecha.Text;
+//        string[] commandArgs = fecha.ToString().Split(new char[] { '/' });
+//        int diaActividad = Convert.ToInt32(commandArgs[0]);
+//        int mesActividad = Convert.ToInt32(commandArgs[1]);
+//        int anoacti = Convert.ToInt32(commandArgs[2]);
+
+//        int mes_actual = DateTime.Now.Month;
+//        int dia = DateTime.Now.Day;
+//        int ano = DateTime.Now.Year;
+//        if (mesActividad < mes_actual)
+
+//        {
+//            if (dia <= 4)
+//            {
+//                lnkbtnGuardar.Visible = true;
+//                Session["actividades_fuera_tiempo"] = false;
+
+//            }
+//            else
+//            {
+
+//                Session["actividades_fuera_tiempo"] = true;
+//            }
+//        }
+//        else
+//        {
+//            if (ano == anoacti)
+//            {
+//                lnkbtnGuardar.Visible = true;
+//                Session["actividades_fuera_tiempo"] = false;
+//            }
+//            else
+//            {
+//                Session["actividades_fuera_tiempo"] = true;
+//            }
+
+
+//        }
+//    }
+//}
+
+
+/*   
+       protected void Page_Load(object sender, EventArgs e)
+       {
+
+
+              if (!UsuarioTieneAcceso())
+              {
+                  RedirigirInicio();
+                  return;
+              }
+
+              programasID = Convert.ToInt32(Session["programasID"]);
+
+              if (programasID == 0)
+              {
+                  PanelCoordinacion.Visible = false;
+                  PanelMunicipiosPrioritarios.Visible = false;
+                  PanelRAVI.Visible = false;
+
+              }
+              else
+              {
+                  PanelCoordinacion.Visible = true;
+                  PanelMunicipiosPrioritarios.Visible = true;
+                  PanelRAVI.Visible = true;
+              }
+
+
+              if (!IsPostBack)
+              {
+                  InicializarPagina();
+                  CargarZonas();
+                  CargarMunicipios();
+                  CargarProgramas();
+
+                  string valor = Request.QueryString["ValorEntorno"];
+
+                  if (!string.IsNullOrEmpty(valor))
+                  {
+                      int entornoId = Convert.ToInt32(valor);
+
+                      if (entornoId == 1)
+                      {
+                          CargarEntorno(entornoId);
+                          //CargarEje(entornoId);
+                      }
+                      else if (entornoId == 2)
+                      {
+                          CargarEntorno(entornoId);
+                          //CargarEje(entornoId);
+                      }
+                  }
+                  else
+                  {
+                      Response.Redirect("Entorno.aspx");
+                  }
+
+              }
+
+              ConfigurarPaneles();
+
+       } 
+       */
+
+/*    protected void Page_Load(object sender, EventArgs e)
+           {          
+                  // Guid idExpediente = Guid.Parse(Session["idExpediente_Accion"].ToString());
+                   if (!UsuarioTieneAcceso())
+                   {
+                       RedirigirInicio();
+                       return;
+                   }
+                   if (!SesionValida())
+                   {
+                       Response.Redirect("~/Captura/Entorno.aspx");
+                       return;
+                   }
+                   programasID = (int)Session["programasID"];
+                   ConfigurarPanelesPrograma();
+                   if (!IsPostBack)
+                   {
+                       InicializarPagina();
+                       CargarZonas();
+                       CargarCordinador();               
+                       CargarProgramas();
+                       ConfigurarPaneles();
+                       CargarRavis();
+                       string valor = Request.QueryString["ValorEntorno"];
+                       if (!string.IsNullOrEmpty(valor))
+                       {
+                           int entornoId = Convert.ToInt32(valor);
+                           if (entornoId == 1)
+
+                           {
+                               CargarEntorno(entornoId);
+                                 CargarMunicipios();
+                           }
+                           else if (entornoId == 2)
+                           {
+                               CargarEntorno(entornoId);
+                               CargarMunicipiosP();
+                           }
+                       }
+                       else
+                       {
+                           Response.Redirect("Entorno.aspx");
+                       }
+
+                   }           
+
+           }
+           */
+/*
+       protected void Page_Load(object sender, EventArgs e)
+           {
+               if (!IsPostBack)
+               {
+                   if (Session["idExpediente_Accion"] != null && Session["AccionExpediente"] != null)
+                   {
+                       AccionExpediente accion = (AccionExpediente)Session["AccionExpediente"];
+
+                       switch ((int)accion)
+                       {
+                           case (int)AccionExpediente.Edicion:
+
+                               Guid idExpediente = (Guid)Session["idExpediente_Accion"];
+
+                               ViewState["idExpediente_Actual"] = idExpediente;
+                               ddlMuNICIPIO.DataBind();
+                               ddlsubprograma.DataBind();
+                               CargarDatosEdicion(idExpediente);
+                               lnkbtnGuardar.Visible = true;
+                               break;
+                       }
+
+                       Session["idExpediente_Accion"] = null;
+                       Session["AccionExpediente"] = null;
+                   }
+                   else
+                   {
+                       string sUsuarioActual = System.Web.Security.Membership.GetUser().UserName;
+                       var a = ctx.Personales.FirstOrDefault(x => x.login == sUsuarioActual);
+
+                       if (a != null)
+                       {
+                           txtResponsable.Text = string.Format("{0} {1} {2}", a.Nombre, a.paterno, a.materno);
+                           txtArea.Text = a.AreaTrabajo;
+                       }
+
+                       lnkbtnGuardar.Visible = true;
+                   }
+               }
+           }
+
+       */
+/* private void CargarDatosEdicion(Guid idExped)
+       {
+           var resultado = (from reporte in ctx.tb_Reporte_Diario
+                            join datosGral in ctx.TB_DatosGralReporte
+                            on reporte.idResumenDiario equals datosGral.idResumenDiario
+                            join DiReport in ctx.tb_DireccionReporte
+                            on reporte.idResumenDiario equals DiReport.idResumenDiario
+                            where reporte.idResumenDiario == idExped
+                            select new
+                            {
+                                Reporte = reporte,
+                                Datos = datosGral,
+                                Direccion = DiReport
+                            }).FirstOrDefault();
+
+           if (resultado != null)
+           {
+               txtComentarios.Text = resultado.Reporte.Comentarios;
+
+               if (resultado.Reporte.Fecha.HasValue)
+               {
+                   txtFecha.Text = resultado.Reporte.Fecha.Value.ToString("yyyy-MM-dd");
+               }
+
+               string idMuni = resultado.Reporte.idMunicipio.ToString();
+               if (ddlMuNICIPIO.Items.FindByValue(idMuni) != null)
+               {
+                   ddlMuNICIPIO.SelectedValue = idMuni;
+               }
+
+               string idSub = resultado.Reporte.programasID.ToString();
+               if (ddlsubprograma.Items.FindByValue(idSub) != null)
+               {
+                   ddlsubprograma.SelectedValue = idSub;
+               }
+               var personal = ctx.Personales.FirstOrDefault(p => p.idPersonal == resultado.Reporte.idPersonal);
+               if (personal != null)
+               {
+                   txtResponsable.Text = string.Format("{0} {1} {2}", personal.Nombre, personal.paterno, personal.materno);
+                   txtArea.Text = personal.AreaTrabajo;
+               }
+           }
+       }
+     */
+
+/*  private void ConfigurarPanelesPrograma()
+    {
+        // 1. Recuperar el ID de forma segura desde la sesión
+        int idProgramaActual = 0;
+
+        if (Session["programasID"] != null)
+        {
+            idProgramaActual = Convert.ToInt32(Session["programasID"]);
+        }
+        bool visible = (idProgramaActual > 0);
+        // 3. Aplicar la visibilidad a los paneles
+        if (PanelCoordinacion != null) PanelCoordinacion.Visible = visible;
+        if (PanelMunicipiosPrioritarios != null) PanelMunicipiosPrioritarios.Visible = visible;
+        if (PanelRAVI != null) PanelRAVI.Visible = visible;
+    }
+  */
+
+/*  private void ConfigurarPaneles()
+          {
+
+              bool esEstrategia =
+                  Session["ImagenSeleccionada"] != null;
+
+              PanelAccionImplentada.Visible =
+                  esEstrategia;
+
+              PanelListados.Visible =
+                  !esEstrategia;
+          }
+        */
+/*   private void ConfigurarPaneles()
+   {
+       bool esEstrategia = false;
+       int idProgramaActual = 0;
+
+       if (Session["programasID"] != null)
+       {
+           idProgramaActual = Convert.ToInt32(Session["programasID"]);
+       }
+
+       bool visible = (idProgramaActual > 0);
+       if (Session["ImagenSeleccionada"] != null && Session["ImagenSeleccionada"].ToString() != "")
+       {
+           esEstrategia = true;
+       }
+
+       if (PanelAccionImplentada != null)
+       {
+           PanelAccionImplentada.Visible = esEstrategia;
+       }
+
+       if (PanelListados != null)
+       {
+           PanelListados.Visible = !esEstrategia;
+       }
+   }
+*/
+
+
+/* 
+ protected void DeterminarAccion()
+   {
+       if (Session["idExpediente_Accion"] != null && Session["AccionExpediente"] != null)
+       {
+           AccionExpediente accion = (AccionExpediente)Session["AccionExpediente"];
+
+           switch ((int)accion)
+           {
+               /*case (int)AccionExpediente.Creacion:
+                   if (!User.IsInRole("SysAdmin") && !User.IsInRole("Foraneo") && !User.IsInRole("Cap_RVCPZ") && !User.IsInRole("Admin_RVCPZ"))
+                   {
+                       Response.Redirect("~/VistasReportes/vista_Redes_Veracruzanas_en_la_Construccion_de_la_Paz.aspx");
+                   }
+                   break;
+*/
+/*          case (int)AccionExpediente.Edicion:
+                   //   CargarDatosEdicion(idExpediente);
+                   expediente_Edicion_Visualizacion();
+                   ddlMuNICIPIO.DataBind();
+                   ddlsubprograma.DataBind();                        
+                   break;                        
+           }
+       }
+       else
+       {
+           sUsuarioActual = System.Web.Security.Membership.GetUser().UserName;
+           var a = ctx.Personales.Where(x => x.login == sUsuarioActual).FirstOrDefault();
+           txtResponsable.Text = a.Nombre + " " + a.paterno + " " + a.materno;
+           txtArea.Text = a.AreaTrabajo;
+           lnkbtnGuardar.Visible = true;
+           return;
+       }
+       Session["idExpediente_Accion"] = null;
+   }*/
+
+
+/* protected void lnkbtnGuardar_Click(object sender, EventArgs e)
+       {
+           programasID = Session["programasID"] as int?;
+           string errores;
+
+           if (!ValidarFormulario(out errores))
+           {
+               // 1. Asigna el texto de errores al Label dentro del modal
+               lblValidacionesTxt.Text = errores;
+
+            // 2. Inyecta el script para mostrar el modal de errores
+           //    ScriptManager.RegisterStartupScript(this, this.GetType(), "exampleModal",
+          //         "openModalvalidador();", true);
+          //   return;
+
+               ScriptManager.RegisterStartupScript(this,this.GetType(),   "Pop",
+                   "Sys.Application.add_load(function() { openModalvalidador(); });",
+                   true);
+               return;
+           }
+           GuardarReporte();
+
+           // 3. Si todo salió bien, inyecta el script para el modal de éxito
+           ScriptManager.RegisterStartupScript(this, this.GetType(), "abrirModalExito",
+               "openGuardadoExito();", true);
+       }
+     */

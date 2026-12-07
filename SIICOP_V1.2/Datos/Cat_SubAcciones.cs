@@ -17,6 +17,7 @@ namespace SIICOP_V1._2.Datos
         public int SubAccionesId { get; set; }
         public string SubAccion { get; set; }
         public int AccionesID { get; set; }
+        public Nullable<bool> activo { get; set; }
     
         public virtual Cat_Acciones Cat_Acciones { get; set; }
     }

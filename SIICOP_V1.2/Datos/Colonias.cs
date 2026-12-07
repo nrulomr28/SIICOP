@@ -18,6 +18,9 @@ namespace SIICOP_V1._2.Datos
         public string colonia { get; set; }
         public int MunicipioID { get; set; }
         public bool prioritario { get; set; }
+        public Nullable<bool> Borrado { get; set; }
+        public Nullable<System.DateTime> FechaBorrado { get; set; }
+        public string UsuarioBorrado { get; set; }
     
         public virtual Municipios Municipios { get; set; }
     }

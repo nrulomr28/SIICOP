@@ -314,15 +314,11 @@
                 </div>
             </div>
         </ContentTemplate>
-
-
         <Triggers>
             <%-- <asp:PostBackTrigger ControlID="lkbtnexcel" />
                      <asp:PostBackTrigger ControlID="lnBtnExpCedula" />--%>
             <asp:PostBackTrigger ControlID="lnkbtnZip" />
         </Triggers>
-
-
     </asp:UpdatePanel>
     <div class="modal fade bd-example-modal-lg" id="exampleModal" data-backdrop="static" data-keyboard="false" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-lg" style="width: 100% !important" role="document">

@@ -31,7 +31,7 @@ namespace SIICOP_V1._2.VistasReportes
         bool valido = true;
         string textoValidacion = "<ul>";
         protected void Page_Load(object sender, EventArgs e)
-        {
+        {   
             ScriptManager.GetCurrent(this).RegisterPostBackControl(this.lkbtnexcel);
             if (!IsPostBack)
             {
@@ -174,7 +174,7 @@ namespace SIICOP_V1._2.VistasReportes
         */
 
         protected void lkbtnexcel_Click(object sender, EventArgs e)
-        {
+        {   
             string textoValidacion = "";
             bool valido = true;
 
@@ -220,7 +220,7 @@ namespace SIICOP_V1._2.VistasReportes
 
 
         private void LlenaHojaClosedXML(IXLWorksheet xlWorkSheetGral)
-        {
+        {   
             try
             {
                 string[] encabezados = { "Fecha", "Capturista", "Zona", "Delegación", "Municipio", "Clave Municipio", "Localidad", "Clave Localidad",
@@ -241,17 +241,17 @@ namespace SIICOP_V1._2.VistasReportes
                 List<Wv_DatosReportesHistorico> listaReportes;
                 if (User.IsInRole("Administrador") || User.IsInRole("SysAdmin"))
                 {
-                    listaReportes = ctx.Wv_DatosReportesHistorico.Where(R => (((convertidoFI && R.fecha >= fechaInicial) || !convertidoFI) && ((convertidoFF && R.fecha <= fechaFinal) || !convertidoFF))).ToList();
+                    listaReportes = ctx.Wv_DatosReportesHistorico.AsNoTracking().Where(R => (((convertidoFI && R.fecha >= fechaInicial) || !convertidoFI) && ((convertidoFF && R.fecha <= fechaFinal) || !convertidoFF))).ToList();
                 }
                 else
                 {
                     if (tiprograma == 0)
                     {
-                        listaReportes = ctx.Wv_DatosReportesHistorico.Where(R => (((convertidoFI && R.fecha >= fechaInicial) || !convertidoFI) && ((convertidoFF && R.fecha <= fechaFinal) || !convertidoFF))).ToList();
+                        listaReportes = ctx.Wv_DatosReportesHistorico.AsNoTracking().Where(R => (((convertidoFI && R.fecha >= fechaInicial) || !convertidoFI) && ((convertidoFF && R.fecha <= fechaFinal) || !convertidoFF))).ToList();
                     }
                     else
                     {
-                        listaReportes = ctx.Wv_DatosReportesHistorico.Where(R => (((convertidoFI && R.fecha >= fechaInicial) || !convertidoFI) && ((convertidoFF && R.fecha <= fechaFinal) || !convertidoFF) && R.programasID == tiprograma)).ToList();
+                        listaReportes = ctx.Wv_DatosReportesHistorico.AsNoTracking().Where(R => (((convertidoFI && R.fecha >= fechaInicial) || !convertidoFI) && ((convertidoFF && R.fecha <= fechaFinal) || !convertidoFF) && R.programasID == tiprograma)).ToList();
                     }
                 }
                 int Renglon = 2;
@@ -272,8 +272,8 @@ namespace SIICOP_V1._2.VistasReportes
                     xlWorkSheetGral.Cell(Renglon, 13).Value = item.niñas;
                     xlWorkSheetGral.Cell(Renglon, 14).Value = item.hombres;
                     xlWorkSheetGral.Cell(Renglon, 15).Value = item.mujeres;
-                    //  xlWorkSheetGral.Cell(Renglon, 16).Value = item.docentesH;
-                    //  xlWorkSheetGral.Cell(Renglon, 17).Value = item.docentesM; 
+                //  xlWorkSheetGral.Cell(Renglon, 16).Value = item.docentesH;
+                //  xlWorkSheetGral.Cell(Renglon, 17).Value = item.docentesM; 
                     xlWorkSheetGral.Cell(Renglon, 16).Value = item.TotalHombresAtendidos;
                     xlWorkSheetGral.Cell(Renglon, 17).Value = item.TotalMujeresAtendidas;
                     xlWorkSheetGral.Cell(Renglon, 18).Value = item.total_atendidos;
@@ -281,7 +281,7 @@ namespace SIICOP_V1._2.VistasReportes
                     xlWorkSheetGral.Cell(Renglon, 20).Value = item.coloni;
                     xlWorkSheetGral.Cell(Renglon, 21).Value = item.NombreLugar_Escuela;
                     xlWorkSheetGral.Cell(Renglon, 22).Value = item.ClavePlantel;
-                    //xlWorkSheetGral.Cell(Renglon, 25).Value = item.Turno;
+                  //xlWorkSheetGral.Cell(Renglon, 25).Value = item.Turno;
                     xlWorkSheetGral.Cell(Renglon, 23).Value = item.Nivel;
                     xlWorkSheetGral.Cell(Renglon, 24).Value = item.NombreContacto;
                     xlWorkSheetGral.Cell(Renglon, 25).Value = item.telcel;
@@ -290,6 +290,8 @@ namespace SIICOP_V1._2.VistasReportes
                     xlWorkSheetGral.Cell(Renglon, 28).Value = item.FolioActividad;
                     xlWorkSheetGral.Cell(Renglon, 29).Value = item.idResumenDiario.ToString();
                     xlWorkSheetGral.Cell(Renglon, 30).Value = item.DelegacionOcoonurbacion;
+        
+
                     if (item.Ambito == 1)
                     {
                         TipoEntorno = "Comunitario";

@@ -21,7 +21,7 @@ namespace SIICOP_V1._2.Datos.Repositorio
             }
             catch (Exception ex)
             {
-                // aquí puedes loguear
+               
                 throw new Exception("Error al obtener zonas", ex);
             }
 
@@ -38,7 +38,7 @@ namespace SIICOP_V1._2.Datos.Repositorio
             }
             catch (Exception ex)
             {
-                // aquí puedes loguear
+              
                 throw new Exception("Error", ex);
             }
 
@@ -51,12 +51,14 @@ namespace SIICOP_V1._2.Datos.Repositorio
             {
                 using (var ctx = new SIICOPEntities())
                 {
-                    return ctx.Cat_Ravi.ToList();
+                    return ctx.Cat_Ravi
+                        .OrderBy(x => x.Num)
+                        .ToList();
                 }
             }
             catch (Exception ex)
             {
-                // aquí puedes loguear
+               
                 throw new Exception("Error", ex);
             }
 
@@ -73,7 +75,7 @@ namespace SIICOP_V1._2.Datos.Repositorio
             }
             catch (Exception ex)
             {
-                // aquí puedes loguear
+               
                 throw new Exception("Error al obtener zonas", ex);
             }
            
@@ -90,7 +92,7 @@ namespace SIICOP_V1._2.Datos.Repositorio
             }
             catch (Exception ex)
             {
-                // aquí puedes loguear
+               
                 throw new Exception("Error al obtener municipios", ex);
             }
 
@@ -124,7 +126,7 @@ namespace SIICOP_V1._2.Datos.Repositorio
             }
             catch (Exception ex)
             {
-                // aquí puedes loguear
+               
                 throw new Exception("Error al obtener municipios", ex);
             }
         }
@@ -203,7 +205,25 @@ namespace SIICOP_V1._2.Datos.Repositorio
         }
 
 
-        public bool? ObtenerColoniasPrioridad(int municipioId)
+         public bool? ObtenerColoniasPrioridad(int municipioId)
+         {
+                  try
+                  {
+                      using (var ctx = new SIICOPEntities())
+                      {
+                          return ctx.Colonias
+                                    .Where(x => x.MunicipioID == municipioId)
+                                    .Select(x => (bool?)x.prioritario)
+                                    .FirstOrDefault();
+                      }
+                  }
+                  catch (Exception ex)
+                  {
+                      throw new Exception("Error al obtener la prioridad de la colonia", ex);
+                  }
+         }
+        
+        public List<Colonias> ObtenerColoniasPrioridad2(int municipioId)
         {
             try
             {
@@ -211,15 +231,16 @@ namespace SIICOP_V1._2.Datos.Repositorio
                 {
                     return ctx.Colonias
                               .Where(x => x.MunicipioID == municipioId)
-                              .Select(x => (bool?)x.prioritario)
-                              .FirstOrDefault();
+                              .OrderBy(x => x.colonia)
+                              .ToList();
                 }
             }
-
             catch (Exception ex)
             {
-                throw new Exception("Error al obtener la prioridad de la colonia", ex);
+                
+                throw new Exception("Error al obtener zonas", ex);
             }
+
         }
 
         public List<Localidades> ObtenerLocalidades(int municipioId)

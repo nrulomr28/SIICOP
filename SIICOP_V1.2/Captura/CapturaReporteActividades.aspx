@@ -89,6 +89,10 @@
                                                             </asp:DropDownList>
                                                             <%-- <asp:TextBox ID="txtCoordinador" MaxLength="200" CssClass="form-control" runat="server"></asp:TextBox>  --%>
                                                         </div>
+                                                       <%-- <div class="col-md-4">
+                                                            <label class="control-label">Comisión</label>
+                                                            <asp:TextBox ID="txtComision" MaxLength="200" CssClass="form-control" runat="server"></asp:TextBox>
+                                                        </div>--%>
                                                         <div class="col-md-4">
                                                             <label class="control-label">Región</label>
                                                             <asp:DropDownList runat="server" ID="ddlZona" AutoPostBack="true" CssClass="form-control" OnSelectedIndexChanged="ddlZona_SelectedIndexChanged">
@@ -96,7 +100,7 @@
                                                         </div>
                                                         <div class="col-md-4">
                                                             <label class="control-label">Región estrategia</label>
-                                                            <asp:DropDownList runat="server" ID="ddlCoordinacion" CssClass="form-control">
+                                                            <asp:DropDownList runat="server" ID="ddlCoordinacion" CssClass="form-control" OnSelectedIndexChanged="ddlZona_SelectedIndexChanged">
                                                             </asp:DropDownList>
                                                         </div>
                                                     </div>
@@ -116,7 +120,6 @@
                             <li id="resumen">
                                 <div class="timeline-badge warning"></div>
                                 <div class="timeline-panel">
-
                                     <div class="hr-left"></div>
                                     <div class="row">
                                         <div class="col-md-12">
@@ -133,10 +136,8 @@
                                                     administrative_area_level_1: 'short_name',
                                                     country: 'long_name',
                                                     postal_code: 'short_name'
-
                                                 };
                                                 var marcadorClicMapa;
-
                                                 function initMap() {
                                                     var map = new google.maps.Map(document.getElementById('map'), {
                                                         center: { lat: 17.9986108, lng: -98.2021055 },
@@ -144,15 +145,11 @@
                                                     });
                                                     var input = /** @type {!HTMLInputElement} */(
                                                         document.getElementById('autocomplete'));
-
-
                                                     var autocomplete = new google.maps.places.Autocomplete(input);
                                                     autocomplete.bindTo('bounds', map);
-
                                                     var infowindow = new google.maps.InfoWindow();
                                                     var marker = new google.maps.Marker({
                                                         map: map,
-
                                                         anchorPoint: new google.maps.Point(0, -29)
                                                     });
 
@@ -211,9 +208,7 @@
 
                                                         infowindow.setContent('<div><strong>' + place.name + '</strong><br>' + address);
                                                         infowindow.open(map, marker);
-
                                                         $("[id*='" + 'txtdireccomple' + "']").removeAttr('disabled');
-
                                                         var array = dir.split(',');
                                                         document.getElementById('route').value = array[0];
                                                         $("[id*='" + 'route' + "']").val(array[0]);
@@ -278,9 +273,6 @@
                                                                     $("[id*='" + 'colony' + "']").val(arrayDireccion[1]);
                                                                     $("[id*='" + 'colony' + "']").removeAttr('disabled');
 
-
-
-
                                                                     marcadorClicMapa.metadata = { "txt": results[0].formatted_address };
                                                                     infowindow.open(map, marcadorClicMapa);
                                                                     marcadorClicMapa.addListener('click', function () {
@@ -308,7 +300,6 @@
 
 
                                                 function VerDireccionMapa() {
-
                                                     var ActividadId = document.getElementById('<%=HiddenField1cn.ClientID %>').value;
                                                     console.log("Si entro");
                                                     console.log("Actividad ID" + ActividadId);
@@ -316,7 +307,7 @@
                                                         type: "POST",
                                                         contentType: "application/json; charset=utf-8",
                                                         dataType: "json",
-                                                        url: '<%= ResolveUrl("EsculaSegura.aspx/Cordenadas")%>',
+                                                        url: '<%= ResolveUrl("EsculaSegura.aspx/Cordenadas")%>',  ///// ?????? no se encuentra en el proyecto
                                                         data: JSON.stringify({ 'ActividadId': ActividadId }),
                                                         success: OnSuccess,
                                                         failure: function (response) {
@@ -452,7 +443,6 @@
 
                                         <asp:UpdatePanel ID="UpdatePanel1" runat="server">
                                             <ContentTemplate>
-
                                                 <div class="row">
                                                     <div class="col-md-3">
                                                         <div class="form-group form-group-sm">
@@ -464,10 +454,8 @@
                                                         <div class="form-group form-group-sm">
                                                             <label class="col-md-3 control-label">Colonia</label>
                                                             <input class=" form-control" id="colony" type="text" disabled="disabled" runat="server" clientidmode="Static" />
-
                                                         </div>
                                                     </div>
-
                                                     <div class="col-md-3">
                                                         <div class="form-group form-group-sm">
                                                             <label class="col-md-3 control-label">Municipio</label>
@@ -475,24 +463,25 @@
                                                             </asp:DropDownList>
                                                         </div>
                                                     </div>
-
-
                                                     <div class="col-md-3">
                                                         <label class="col-md-4 control-label">Localidad</label>
                                                         <asp:DropDownList runat="server" ID="ddlLocalidad" CssClass="form-control" DataTextField="Localidad" DataValueField="LocalidadID">
                                                         </asp:DropDownList>
                                                     </div>
-
-
+                                                   
                                                 </div>
-
-
-
                                                 <div id="PanelMunicipiosPrioritarios" runat="server">
-
-
+                                                    <div class ="row">
+                                                         <div class="col-md-4"
+                                                             id="divColoniaPrioritaria"
+                                                             runat="server"
+                                                             visible="false">
+                                                             <label class="control-label">Colonia prioritaria</label>
+                                                             <asp:DropDownList runat="server" ID="ddlColoniaNombre" CssClass="form-control" DataTextField="Colonia" DataValueField="id" AutoPostBack="true" OnSelectedIndexChanged="ddlColoniaNombre_SelectedIndexChanged">
+                                                             </asp:DropDownList>
+                                                     </div>
+                                                    </div>
                                                     <div class="row">
-
                                                         <div class="col-md-4">
                                                             <label class="control-label">Municipio Prioritario</label>
                                                             <asp:DropDownList runat="server" ID="ddlMunicipioPrioritario" CssClass="form-control"
@@ -503,7 +492,6 @@
                                                             </asp:DropDownList>
                                                         </div>
 
-
                                                         <div class="col-md-4">
                                                             <label class="control-label">Municipio Homicidio</label>
                                                             <asp:DropDownList runat="server" ID="ddlMunicipioHomicidio" CssClass="form-control">
@@ -512,7 +500,6 @@
                                                                 <asp:ListItem Value="False">No</asp:ListItem>
                                                             </asp:DropDownList>
                                                         </div>
-
 
                                                         <div class="col-md-4">
                                                             <label class="control-label">Colonia prioritaria</label>
@@ -523,7 +510,6 @@
                                                             </asp:DropDownList>
                                                         </div>
 
-
                                                         <div class="col-md-4">
                                                             <label class="control-label">Municipio con población indígenta</label>
                                                             <asp:DropDownList runat="server" ID="ddlMunicipioIndigena" CssClass="form-control" AppendDataBoundItems="true">
@@ -532,7 +518,6 @@
                                                                 <asp:ListItem Value="False">No</asp:ListItem>
                                                             </asp:DropDownList>
                                                         </div>
-
 
                                                         <div class="col-md-4">
                                                             <label class="control-label">Programa ISTMO</label>
@@ -544,7 +529,6 @@
                                                         </div>
                                                     </div>
                                                 </div>
-
                                             </ContentTemplate>
                                         </asp:UpdatePanel>
 
@@ -566,7 +550,6 @@
                                 <div class="timeline-badge danger"></div>
                                 <div class="timeline-panel">
                                     <div class="timeline-body">
-
                                         <asp:UpdatePanel runat="server" ID="udpCATALOGOS">
                                             <ContentTemplate>
                                                 <fieldset class="group-border form-group-sm">
@@ -592,16 +575,22 @@
                                                             <div class="form-group form-group-sm col-md-4">
                                                                 <label for="exampleInputEmail1">Sub acción implementada</label>
                                                                 <div class='input-group ' id='date42'>
-
                                                                     <asp:DropDownList ID="ddlSubAcciones" runat="server" CssClass="form-control" AutoPostBack="true">
                                                                     </asp:DropDownList>
                                                                 </div>
                                                             </div>
+                                                            <div class="col-md-4">
+                                                                <label for="txtDirigidoA">Dirigido a</label>
+                                                                <asp:TextBox ID="txtDirigidoA" CssClass="form-control" runat="server" TextMode="MultiLine"></asp:TextBox>
+                                                            </div>
+                                                            <div class="col-md-4">
+                                                                <label for="txtGiroComercio">Giro</label>
+                                                                <asp:TextBox ID="txtGiroComercio" CssClass="form-control" runat="server" TextMode="MultiLine"></asp:TextBox>
+                                                            </div>
                                                         </div>
                                                     </div>
-
-
-                                                    <%--<div id="PanelAccionImplentada" runat="server" visible="false">
+                                                    <%--
+                                                    <div id="PanelAccionImplentada" runat="server" visible="false">
                                                         <div class="row">
                                                             <div class="col-md-12">
                                                                 <div class="form-group form-group-sm">
@@ -612,8 +601,8 @@
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                    </div>--%>
-
+                                                    </div>
+                                                   --%>
 
                                                     <br />
 
@@ -636,7 +625,7 @@
                                                         </div>
 
                                                         <!-- EJE -->
-                                                        <div class="col-md-3">
+                                                        <div id="EjeEnlaces" runat="server" class="col-md-3">
                                                             <div class="form-group form-group-sm">
                                                                 <label for="ddlEje">Eje</label>
                                                                 <div class="input-group" id="eje">
@@ -677,11 +666,9 @@
                                                                         </div>
                                                                     </div>
                                                                 </div>
-
                                                                 <!-- INDICADOR -->
                                                                 <div class="col-md-7">
                                                                     <div class="form-group form-group-sm">
-
                                                                         <label for="ddIndicador">
                                                                             Indicador de desempeño
                                                                         </label>
@@ -692,25 +679,16 @@
                                                                                 CssClass="form-control"
                                                                                 AutoPostBack="true"
                                                                                 Enabled="false">
-
                                                                                 <asp:ListItem Value="0">--Seleccione--</asp:ListItem>
-
                                                                             </asp:DropDownList>
-
                                                                         </div>
-
                                                                     </div>
                                                                 </div>
-
                                                             </div>
-
                                                         </asp:Panel>
-
                                                     </div>
                                                     <br />
-
                                                     <div class="row">
-
                                                         <div class="col-md-3">
                                                             <label for="exampleInputEmail1">Lugar donde se realizó la actividad</label>
                                                             <asp:DropDownList runat="server" ID="ddlnombreescuela" CssClass="form-control" AutoPostBack="true" OnSelectedIndexChanged="ddlAmbito_SelectedIndexChanged">
@@ -726,13 +704,11 @@
                                                             <label class="control-label">Nombre/lugar/escuela/red</label>
                                                             <asp:TextBox ID="txtLugarActividad" CssClass="form-control" runat="server"></asp:TextBox>
                                                         </div>
-
-                                                        <div class="col-md-4">
+                                                        <%--  <div class="col-md-4">
                                                             <label class="control-label">Número de acciones</label>
                                                             <asp:TextBox ID="txtNumAccciones" CssClass="form-control" TextMode="Number" runat="server"></asp:TextBox>
                                                         </div>
-
-                                                        <%--
+                                                   
                                                          <div class="col-md-3">
                                                             <label for="exampleInputEmail1">Nombre del contacto</label>
                                                             <asp:TextBox ID="txtnombrecontacto" CssClass="form-control" runat="server"></asp:TextBox>
@@ -744,13 +720,9 @@
                                                         --%>
                                                     </div>
                                                     <br />
-
                                                     <div class="row mt-3">
-
                                                         <div runat="server" id="PanelEscuela" visible="true">
-
                                                             <div class="row mt-3">
-
                                                                 <div class="form-group form-group-sm col-md-4">
                                                                     <label for="exampleInputEmail1">Nivel educativo</label>
                                                                     <div class='input-group ' id='niveled'>
@@ -769,7 +741,6 @@
                                                                         </asp:DropDownList>
                                                                     </div>
                                                                 </div>
-
                                                                 <div class="form-group form-group-sm col-md-4">
                                                                     <label for="exampleInputEmail1">Clave del plantel</label>
                                                                     <div class='input-group ' id='date53'>
@@ -780,7 +751,6 @@
                                                                         <asp:TextBox ID="txtclave" CssClass="form-control" runat="server"></asp:TextBox>
                                                                     </div>
                                                                 </div>
-
                                                                 <div class="col-md-4">
                                                                     <label for="ddlPlantelDiagnosticado">Plantel Diagnosticado</label>
                                                                     <asp:DropDownList runat="server" ID="ddlPlantelDiagnosticado" CssClass="form-control" AutoPostBack="true">
@@ -789,30 +759,9 @@
                                                                         <asp:ListItem Value="0">No</asp:ListItem>
                                                                     </asp:DropDownList>
                                                                 </div>
-
                                                             </div>
-
                                                         </div>
-
-
-                                                        <%--<div class="row mt-3">
-
-                                                            <div class="col-md-6">
-                                                                <label for="txtInstitucionesParticipantes">Instituciones Participantes</label>
-                                                                <asp:TextBox ID="txtInstitucionesParticipantes" CssClass="form-control" runat="server" TextMode="MultiLine"></asp:TextBox>
-                                                            </div>
-
-                                                            <div class="col-md-6">
-                                                                <label for="txtTemaImpartido">Tema impartido</label>
-                                                                <asp:TextBox ID="txtTemaImpartido" CssClass="form-control" runat="server" TextMode="MultiLine"></asp:TextBox>
-                                                            </div>
-
-
-                                                        </div>--%>
                                                     </div>
-
-
-
                                                     <div runat="server" id="PanelRAVI">
                                                         <div class="row mt-3">
                                                             <div class="col-md-2">
@@ -828,18 +777,18 @@
                                                                 <asp:DropDownList runat="server" ID="txtNoCasosRavi" CssClass="form-control" AutoPostBack="true">
                                                                 </asp:DropDownList>
                                                             </div>
-                                                            <div class="col-md-4">
-                                                                <label for="txtDirigidoA">Dirigido a</label>
-                                                                <asp:TextBox ID="txtDirigidoA" CssClass="form-control" runat="server" TextMode="MultiLine"></asp:TextBox>
+                                                            <div class="col-md-3">
+                                                                <label for="exampleInputEmail1">Nombre del contacto</label>
+                                                                <asp:TextBox ID="txtnombrecontacto" CssClass="form-control" runat="server"></asp:TextBox>
                                                             </div>
-                                                            <div class="col-md-4">
-                                                                <label for="txtGiroComercio">Giro</label>
-                                                                <asp:TextBox ID="txtGiroComercio" CssClass="form-control" runat="server" TextMode="MultiLine"></asp:TextBox>
+                                                            <div class="col-md-2">
+                                                                <label for="exampleInputEmail1">Tel/Cel</label>
+                                                                <asp:TextBox ID="txtTelefono" CssClass="form-control" runat="server"></asp:TextBox>
                                                             </div>
                                                         </div>
                                                         <div class="row mt-3">
                                                             <div class="col-md-2">
-                                                                <label for="ddlNoaccionesDGPVI">No.acciones DGPVI</label>
+                                                                <label for="ddlNoaccionesDGPVI">No. acciones DGPVI</label>
                                                                 <asp:DropDownList runat="server" ID="ddlNoaccionesDGPVI" CssClass="form-control" AutoPostBack="true" OnSelectedIndexChanged="ddlNoaccionesDGPVI_SelectedIndexChanged">
                                                                 </asp:DropDownList>
                                                             </div>
@@ -848,9 +797,17 @@
                                                                 <asp:DropDownList runat="server" ID="ddlNoAccionesInstitucionales" CssClass="form-control" AutoPostBack="true" OnSelectedIndexChanged="ddlNoaccionesDGPVI_SelectedIndexChanged">
                                                                 </asp:DropDownList>
                                                             </div>
+                                                            <div class="col-md-3">
+                                                                <label for="txtInstitucionesParticipantes">Instituciones Participantes</label>
+                                                                <asp:TextBox ID="txtInstitucionesParticipantes" CssClass="form-control" runat="server" TextMode="MultiLine"></asp:TextBox>
+                                                            </div>
+                                                            <div class="col-md-4">
+                                                                <label for="txtTemaImpartido">Tema impartido</label>
+                                                                <asp:TextBox ID="txtTemaImpartido" CssClass="form-control" runat="server" TextMode="MultiLine"></asp:TextBox>
+                                                            </div>
                                                             <div class="col-md-2">
                                                                 <label for="txtTotalAccionesRAVI">Total acciones </label>
-                                                                <asp:TextBox ID="txtTotalAccionesRAVI" CssClass="form-control" runat="server" ReadOnly="true"></asp:TextBox>
+                                                                <asp:TextBox ID="txtTotalAccionesRAVI" CssClass="form-control" runat="server" ReadOnly="true" Text="0"></asp:TextBox>
                                                             </div>
                                                             <div class="col-md-2">
                                                                 <label for="ddlOfrecioSegurichat">¿Se ofreció segurichat?</label>
@@ -877,7 +834,7 @@
                                                     </div>
                                                     <br />
                                                     <%--
-                                                        <div class="col-md-12">
+                                                    <div class="col-md-12">
                                                         <div class="row">
                                                             <div id="Div1" runat="server">
                                                                 <h3>Persona que atendió la actividad</h3>
@@ -894,7 +851,6 @@
                                                         </div>
                                                     </div>
                                                 </fieldset>
-
                                             </ContentTemplate>
                                         </asp:UpdatePanel>
                                     </div>
@@ -913,7 +869,6 @@
                                 <div class="timeline-panel">
                                     <asp:UpdatePanel ID="updBeneficiados" runat="server">
                                         <ContentTemplate>
-
                                             <div class="container-fluid">
                                                 <div class="row">
                                                     <!-- Niños -->
@@ -1038,9 +993,7 @@
                                                 <span class="glyphicon glyphicon-floppy-saved" aria-hidden="true"></span>Guardar
                                                 </asp:LinkButton>
                                             </div>
-
                                             <asp:Button runat="server" ID="btnGuardarEdicion" Text="Guardar" class="btn btn-success btn-block" Visible="false" OnClick="btnGuardarEdicion_Click" />
-
                                         </div>
                                     </div>
                                 </div>
@@ -1136,6 +1089,7 @@
             </div>
         </div>
     </div>
+
     <script type="text/javascript">   
         function openModalvalidador() {
             $('.modal-backdrop').remove();

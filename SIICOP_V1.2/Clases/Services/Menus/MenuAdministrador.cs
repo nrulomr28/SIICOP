@@ -26,7 +26,6 @@ namespace SIICOP_V1._2.Clases.Services.Menus
                     "Productividad",
                     "Indicadores y métricas",
                     "fas fa-chart-bar",
-               //   "~/Graficas/Productividad.aspx",
                     "~/VistasReportes/VistaAdmiReportes.aspx",
                     "card-success",
                     "#198754"),
@@ -45,7 +44,24 @@ namespace SIICOP_V1._2.Clases.Services.Menus
                     "fas fa-user-shield",
                     "~/sysadmin/ControlRoles.aspx",
                     "card-danger",
-                    "#dc3545")
+                    "#dc3545"),
+
+                 MenuFactory.Crear(
+                    "Administración de Municipios",
+                    "Control de cambios",
+                    "fas fa-archive",
+                    "~/sysadmin/Municipios.aspx",
+                    "card-danger",
+                    "#dc3545"),
+
+                 MenuFactory.Crear(
+                    "Responsabilidades e indicadores de desempeño",
+                    "Altas y bajas por dependencia",
+                    "fa fa-pencil fa-fw",
+                    "~/sysadmin/Indicadores.aspx",
+                    "card-danger",
+                    "#0d6efd"),
+
             };
         }
     }

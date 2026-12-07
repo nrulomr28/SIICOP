@@ -12,27 +12,22 @@ namespace SIICOP.Clases.Services
         {
             _repository = new CatalogoReporteActividadesRepository();
         }
-
         public List<ComboItemDTO> ObtenerProgramas()
         {
             return _repository.ObtenerProgramas();
         }
-
         public List<ComboItemDTO> ObtenerMunicipiosPrioridad()
         {
             return _repository.ObtenerMunicipiosPrioridad();
         }
-
         public List<ComboItemDTO> ObtenerPoblacionIndigena()
         {
             return _repository.ObtenerPoblacionIndigena();
         }
-
         public List<ComboItemDTO> ObtenerProgramasIstmo()
         {
             return _repository.ObtenerProgramasIstmo();
         }
-
         public List<ComboItemDTO> ObtenerColoniasPrioridad()
         {
             return _repository.ObtenerColoniasPrioridad();

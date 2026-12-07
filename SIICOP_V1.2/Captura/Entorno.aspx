@@ -5,9 +5,7 @@
     <br />
     <br />
     <div class="container text-center">
-
         <h2>Entorno</h2>
-
         <div class="d-flex justify-content-center mt-5">
             <asp:Button
                 ID="btnEscolar"
@@ -20,9 +18,7 @@
                 runat="server"
                 Text="Entorno Comunitario"
                 CssClass="btn btn-primary btn-lg px-5 py-4 ms-5" OnClick="btnComunitario_Click" />
-
         </div>
-
     </div>
 
     <br />

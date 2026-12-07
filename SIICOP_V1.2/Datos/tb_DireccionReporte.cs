@@ -34,6 +34,7 @@ namespace SIICOP_V1._2.Datos
         public Nullable<bool> col_prioritario { get; set; }
         public Nullable<bool> mpio_indigena { get; set; }
         public Nullable<bool> programa_istmo { get; set; }
+        public Nullable<int> ColoniaPrioridadID { get; set; }
     
         public virtual tb_Reporte_Diario tb_Reporte_Diario { get; set; }
     }

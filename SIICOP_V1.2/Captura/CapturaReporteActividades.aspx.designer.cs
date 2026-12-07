@@ -195,6 +195,24 @@ namespace SIICOP_V1._2.Captura
         protected global::System.Web.UI.HtmlControls.HtmlGenericControl PanelMunicipiosPrioritarios;
 
         /// <summary>
+        /// Control divColoniaPrioritaria.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl divColoniaPrioritaria;
+
+        /// <summary>
+        /// Control ddlColoniaNombre.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.DropDownList ddlColoniaNombre;
+
+        /// <summary>
         /// Control ddlMunicipioPrioritario.
         /// </summary>
         /// <remarks>
@@ -285,6 +303,24 @@ namespace SIICOP_V1._2.Captura
         protected global::System.Web.UI.WebControls.DropDownList ddlSubAcciones;
 
         /// <summary>
+        /// Control txtDirigidoA.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtDirigidoA;
+
+        /// <summary>
+        /// Control txtGiroComercio.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtGiroComercio;
+
+        /// <summary>
         /// Control ddlAmbito.
         /// </summary>
         /// <remarks>
@@ -292,6 +328,15 @@ namespace SIICOP_V1._2.Captura
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlAmbito;
+
+        /// <summary>
+        /// Control EjeEnlaces.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.HtmlControls.HtmlGenericControl EjeEnlaces;
 
         /// <summary>
         /// Control ddlEje.
@@ -346,15 +391,6 @@ namespace SIICOP_V1._2.Captura
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.TextBox txtLugarActividad;
-
-        /// <summary>
-        /// Control txtNumAccciones.
-        /// </summary>
-        /// <remarks>
-        /// Campo generado automáticamente.
-        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
-        /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtNumAccciones;
 
         /// <summary>
         /// Control PanelEscuela.
@@ -420,22 +456,22 @@ namespace SIICOP_V1._2.Captura
         protected global::System.Web.UI.WebControls.DropDownList txtNoCasosRavi;
 
         /// <summary>
-        /// Control txtDirigidoA.
+        /// Control txtnombrecontacto.
         /// </summary>
         /// <remarks>
         /// Campo generado automáticamente.
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtDirigidoA;
+        protected global::System.Web.UI.WebControls.TextBox txtnombrecontacto;
 
         /// <summary>
-        /// Control txtGiroComercio.
+        /// Control txtTelefono.
         /// </summary>
         /// <remarks>
         /// Campo generado automáticamente.
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
-        protected global::System.Web.UI.WebControls.TextBox txtGiroComercio;
+        protected global::System.Web.UI.WebControls.TextBox txtTelefono;
 
         /// <summary>
         /// Control ddlNoaccionesDGPVI.
@@ -454,6 +490,24 @@ namespace SIICOP_V1._2.Captura
         /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
         /// </remarks>
         protected global::System.Web.UI.WebControls.DropDownList ddlNoAccionesInstitucionales;
+
+        /// <summary>
+        /// Control txtInstitucionesParticipantes.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtInstitucionesParticipantes;
+
+        /// <summary>
+        /// Control txtTemaImpartido.
+        /// </summary>
+        /// <remarks>
+        /// Campo generado automáticamente.
+        /// Para modificarlo, mueva la declaración del campo del archivo del diseñador al archivo de código subyacente.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.TextBox txtTemaImpartido;
 
         /// <summary>
         /// Control txtTotalAccionesRAVI.

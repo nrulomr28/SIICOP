@@ -7,16 +7,16 @@
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
 
     <style runat="server" id="styleLauncher">
-        .dashboard-card {
-            border-radius: 18px;
-            min-height: 260px;
-            transition: all .25s ease;
-            cursor: pointer;
-            border: none;
-            overflow: hidden;
-            background: #fff;
-            box-shadow: 0 .125rem .25rem rgba(0,0,0,.075);
-        }
+            .dashboard-card {
+                border-radius: 18px;
+                min-height: 260px;
+                transition: all .25s ease;
+                cursor: pointer;
+                border: none;
+                overflow: hidden;
+                background: #fff;
+                box-shadow: 0 .125rem .25rem rgba(0,0,0,.075);
+            }
 
             .dashboard-card:hover {
                 transform: translateY(-8px);
@@ -80,6 +80,17 @@
 
                 <h2 class="fw-bold">Módulos / Opciones de usuario.
                 </h2>
+                <asp:Label
+                    ID="lblVersion"
+                    runat="server"
+                    CssClass="text-muted">
+                </asp:Label>
+                 <asp:Label
+                     ID="lblFechaPublicacion"
+                     runat="server"
+                     CssClass="text-muted">
+                 </asp:Label>
+                
 
                 <p class="text-muted">
                     Seleccione un módulo para continuar

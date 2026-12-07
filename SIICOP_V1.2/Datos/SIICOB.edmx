@@ -42,6 +42,7 @@ advertencia 6002: La tabla o vista 'SIICOP.dbo._Cat_Acciones' no tiene definida 
           <Property Name="AccionesNombre" Type="varchar" MaxLength="200" />
           <Property Name="subprogramaId" Type="int" />
           <Property Name="IdPrograma" Type="int" />
+          <Property Name="activo" Type="bit" />
         </EntityType>
         <EntityType Name="Cat_area">
           <Key>
@@ -148,6 +149,7 @@ advertencia 6002: La tabla o vista 'SIICOP.dbo.Cat_Ravi' no tiene definida ningu
           <Property Name="SubAccionesId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="SubAccion" Type="varchar" MaxLength="200" Nullable="false" />
           <Property Name="AccionesID" Type="int" Nullable="false" />
+          <Property Name="activo" Type="bit" />
         </EntityType>
         <EntityType Name="cat_Zona_Estado">
           <Key>
@@ -164,6 +166,9 @@ advertencia 6002: La tabla o vista 'SIICOP.dbo.Cat_Ravi' no tiene definida ningu
           <Property Name="colonia" Type="varchar" MaxLength="200" Nullable="false" />
           <Property Name="MunicipioID" Type="int" Nullable="false" />
           <Property Name="prioritario" Type="bit" Nullable="false" />
+          <Property Name="Borrado" Type="bit" />
+          <Property Name="FechaBorrado" Type="datetime2" Precision="7" />
+          <Property Name="UsuarioBorrado" Type="nvarchar" MaxLength="150" />
         </EntityType>
         <EntityType Name="ErrorLog">
           <Key>
@@ -535,6 +540,7 @@ advertencia 6002: La tabla o vista 'SIICOP.dbo.municipio' no tiene definida ning
           <Property Name="ResponsabilidadId" Type="int" />
           <Property Name="IndicadorId" Type="int" />
           <Property Name="NumAcciones" Type="int" />
+          <Property Name="LugarActividad" Type="varchar(max)" />
         </EntityType>
         <EntityType Name="tb_DireccionReporte">
           <Key>
@@ -560,6 +566,7 @@ advertencia 6002: La tabla o vista 'SIICOP.dbo.municipio' no tiene definida ning
           <Property Name="col_prioritario" Type="bit" />
           <Property Name="mpio_indigena" Type="bit" />
           <Property Name="programa_istmo" Type="bit" />
+          <Property Name="ColoniaPrioridadID" Type="int" />
         </EntityType>
         <EntityType Name="tb_fotografia">
           <Key>
@@ -611,6 +618,7 @@ advertencia 6002: La tabla o vista 'SIICOP.dbo.municipio' no tiene definida ning
           <Property Name="DelegacionOcoonurbacion" Type="varchar" MaxLength="90" />
           <Property Name="FolioActividad" Type="varchar" MaxLength="120" />
           <Property Name="idReportreFOL" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="comision" Type="varchar(max)" />
         </EntityType>
         <EntityType Name="TB_subprograma">
           <Key>
@@ -972,11 +980,13 @@ advertencia 6002: La tabla o vista 'SIICOP.dbo.Wv_DatosReportesHistorico' no tie
           <Property Name="personal_atendio_actividad" Type="varchar(max)" />
           <Property Name="fechacaptura" Type="datetime" />
           <Property Name="coordinador" Type="varchar" MaxLength="200" />
+          <Property Name="comision" Type="varchar(max)" />
           <Property Name="mpio_prioritario" Type="bit" />
           <Property Name="mpio_homicidio" Type="bit" />
           <Property Name="col_prioritario" Type="bit" />
           <Property Name="mpio_indigena" Type="bit" />
           <Property Name="programa_istmo" Type="bit" />
+          <Property Name="ColoniaPrioridadID" Type="int" />
           <Property Name="segurichat" Type="varchar" MaxLength="200" />
           <Property Name="plantel_diagnosticado" Type="bit" />
           <Property Name="casos_ravi" Type="bit" />
@@ -990,6 +1000,7 @@ advertencia 6002: La tabla o vista 'SIICOP.dbo.Wv_DatosReportesHistorico' no tie
           <Property Name="seguimiento" Type="varchar" MaxLength="400" />
           <Property Name="accion_implementada" Type="varchar" MaxLength="500" />
           <Property Name="NumAcciones" Type="int" />
+          <Property Name="LugarActividad" Type="varchar(max)" />
           <Property Name="fotos" Type="int" />
           <Property Name="Dependencia" Type="varchar" MaxLength="200" />
           <Property Name="DelegacionOcoonurbacion" Type="varchar" MaxLength="90" />
@@ -2113,11 +2124,13 @@ advertencia 6002: La tabla o vista 'SIICOP.dbo.Wv_TotalSubprogramas' no tiene de
     [Wv_DatosReportesHistorico].[personal_atendio_actividad] AS [personal_atendio_actividad], 
     [Wv_DatosReportesHistorico].[fechacaptura] AS [fechacaptura], 
     [Wv_DatosReportesHistorico].[coordinador] AS [coordinador], 
+    [Wv_DatosReportesHistorico].[comision] AS [comision], 
     [Wv_DatosReportesHistorico].[mpio_prioritario] AS [mpio_prioritario], 
     [Wv_DatosReportesHistorico].[mpio_homicidio] AS [mpio_homicidio], 
     [Wv_DatosReportesHistorico].[col_prioritario] AS [col_prioritario], 
     [Wv_DatosReportesHistorico].[mpio_indigena] AS [mpio_indigena], 
     [Wv_DatosReportesHistorico].[programa_istmo] AS [programa_istmo], 
+    [Wv_DatosReportesHistorico].[ColoniaPrioridadID] AS [ColoniaPrioridadID], 
     [Wv_DatosReportesHistorico].[segurichat] AS [segurichat], 
     [Wv_DatosReportesHistorico].[plantel_diagnosticado] AS [plantel_diagnosticado], 
     [Wv_DatosReportesHistorico].[casos_ravi] AS [casos_ravi], 
@@ -2131,6 +2144,7 @@ advertencia 6002: La tabla o vista 'SIICOP.dbo.Wv_TotalSubprogramas' no tiene de
     [Wv_DatosReportesHistorico].[seguimiento] AS [seguimiento], 
     [Wv_DatosReportesHistorico].[accion_implementada] AS [accion_implementada], 
     [Wv_DatosReportesHistorico].[NumAcciones] AS [NumAcciones], 
+    [Wv_DatosReportesHistorico].[LugarActividad] AS [LugarActividad], 
     [Wv_DatosReportesHistorico].[fotos] AS [fotos], 
     [Wv_DatosReportesHistorico].[Dependencia] AS [Dependencia], 
     [Wv_DatosReportesHistorico].[DelegacionOcoonurbacion] AS [DelegacionOcoonurbacion], 
@@ -2519,6 +2533,7 @@ advertencia 6002: La tabla o vista 'SIICOP.dbo.Wv_TotalSubprogramas' no tiene de
           <NavigationProperty Name="TB_subprograma" Relationship="Self.FK_Cat_Acciones_TB_subprograma" FromRole="Cat_Acciones" ToRole="TB_subprograma" />
           <NavigationProperty Name="Cat_SubAcciones" Relationship="Self.FK_Cat_SubAcciones_Cat_Acciones" FromRole="Cat_Acciones" ToRole="Cat_SubAcciones" />
           <NavigationProperty Name="tb_Agenda" Relationship="Self.FK_tb_Agenda_Cat_Acciones" FromRole="Cat_Acciones" ToRole="tb_Agenda" />
+          <Property Name="activo" Type="Boolean" />
         </EntityType>
         <EntityType Name="Cat_area">
           <Key>
@@ -2566,6 +2581,7 @@ advertencia 6002: La tabla o vista 'SIICOP.dbo.Wv_TotalSubprogramas' no tiene de
           <Property Name="SubAccion" Type="String" MaxLength="200" FixedLength="false" Unicode="false" Nullable="false" />
           <Property Name="AccionesID" Type="Int32" Nullable="false" />
           <NavigationProperty Name="Cat_Acciones" Relationship="Self.FK_Cat_SubAcciones_Cat_Acciones" FromRole="Cat_SubAcciones" ToRole="Cat_Acciones" />
+          <Property Name="activo" Type="Boolean" />
         </EntityType>
         <EntityType Name="cat_Zona_Estado">
           <Key>
@@ -2847,6 +2863,7 @@ advertencia 6002: La tabla o vista 'SIICOP.dbo.Wv_TotalSubprogramas' no tiene de
           <Property Name="mpio_indigena" Type="Boolean" />
           <Property Name="programa_istmo" Type="Boolean" />
           <NavigationProperty Name="tb_Reporte_Diario" Relationship="SIICOPModel.FK_tb_DireccionReporte_tb_Reporte_Diario" FromRole="tb_DireccionReporte" ToRole="tb_Reporte_Diario" />
+          <Property Name="ColoniaPrioridadID" Type="Int32" />
         </EntityType>
         <EntityType Name="tb_fotografia">
           <Key>
@@ -4097,6 +4114,9 @@ advertencia 6002: La tabla o vista 'SIICOP.dbo.Wv_TotalSubprogramas' no tiene de
           <Property Name="MunicipioID" Type="Int32" Nullable="false" />
           <Property Name="prioritario" Type="Boolean" Nullable="false" />
           <NavigationProperty Name="Municipios" Relationship="SIICOPModel.FK_Colonias_Municipios" FromRole="Colonias" ToRole="Municipios" />
+          <Property Name="Borrado" Type="Boolean" />
+          <Property Name="FechaBorrado" Type="DateTime" Precision="7" />
+          <Property Name="UsuarioBorrado" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
         </EntityType>
         <Association Name="FK_Colonias_Municipios">
           <End Type="SIICOPModel.Municipios" Role="Municipios" Multiplicity="1" />
@@ -4217,6 +4237,7 @@ advertencia 6002: La tabla o vista 'SIICOP.dbo.Wv_TotalSubprogramas' no tiene de
           <NavigationProperty Name="Cat_ResponsabilidadPrincipal" Relationship="SIICOPModel.FK_TB_DatosGralReporte_Cat_ResponsabilidadPrincipal" FromRole="TB_DatosGralReporte" ToRole="Cat_ResponsabilidadPrincipal" />
           <NavigationProperty Name="tb_Reporte_Diario" Relationship="SIICOPModel.FK_TB_DatosGralReporte_tb_Reporte_Diario" FromRole="TB_DatosGralReporte" ToRole="tb_Reporte_Diario" />
           <Property Name="NumAcciones" Type="Int32" />
+          <Property Name="LugarActividad" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
         </EntityType>
         <EntityType Name="Cat_Coordinador">
           <Key>
@@ -4355,6 +4376,7 @@ advertencia 6002: La tabla o vista 'SIICOP.dbo.Wv_TotalSubprogramas' no tiene de
           <NavigationProperty Name="tb_fotografia" Relationship="SIICOPModel.FK_tb_fotografia_tb_Reporte_Diario" FromRole="tb_Reporte_Diario" ToRole="tb_fotografia" />
           <NavigationProperty Name="tb_programa" Relationship="SIICOPModel.FK_tb_Resumen_Diario_tb_programa" FromRole="tb_Reporte_Diario" ToRole="tb_programa" />
           <NavigationProperty Name="TB_subprograma" Relationship="SIICOPModel.FK_tb_Resumen_Diario_TB_subprograma" FromRole="tb_Reporte_Diario" ToRole="TB_subprograma" />
+          <Property Name="comision" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
         </EntityType>
         <Association Name="FK_TB_DatosGralReporte_Cat_IndicadorDesempeno">
           <End Type="SIICOPModel.Cat_IndicadorDesempeno" Role="Cat_IndicadorDesempeno" Multiplicity="0..1" />
@@ -4726,6 +4748,9 @@ advertencia 6002: La tabla o vista 'SIICOP.dbo.Wv_TotalSubprogramas' no tiene de
           <Property Name="IndicadorId" Type="Int32" />
           <Property Name="DescripcionResponsabilidad" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
           <Property Name="DescripcionIndicador" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="comision" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="LugarActividad" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="ColoniaPrioridadID" Type="Int32" />
         </EntityType>
         </Schema>
     </edmx:ConceptualModels>
@@ -4736,6 +4761,7 @@ advertencia 6002: La tabla o vista 'SIICOP.dbo.Wv_TotalSubprogramas' no tiene de
           <EntitySetMapping Name="Cat_Acciones">
             <EntityTypeMapping TypeName="SIICOPModel.Cat_Acciones">
               <MappingFragment StoreEntitySet="Cat_Acciones">
+                <ScalarProperty Name="activo" ColumnName="activo" />
                 <ScalarProperty Name="AccionesID" ColumnName="AccionesID" />
                 <ScalarProperty Name="AccionesNombre" ColumnName="AccionesNombre" />
                 <ScalarProperty Name="subprogramaId" ColumnName="subprogramaId" />
@@ -4780,6 +4806,7 @@ advertencia 6002: La tabla o vista 'SIICOP.dbo.Wv_TotalSubprogramas' no tiene de
           <EntitySetMapping Name="Cat_SubAcciones">
             <EntityTypeMapping TypeName="SIICOPModel.Cat_SubAcciones">
               <MappingFragment StoreEntitySet="Cat_SubAcciones">
+                <ScalarProperty Name="activo" ColumnName="activo" />
                 <ScalarProperty Name="SubAccionesId" ColumnName="SubAccionesId" />
                 <ScalarProperty Name="SubAccion" ColumnName="SubAccion" />
                 <ScalarProperty Name="AccionesID" ColumnName="AccionesID" />
@@ -5041,6 +5068,7 @@ advertencia 6002: La tabla o vista 'SIICOP.dbo.Wv_TotalSubprogramas' no tiene de
           <EntitySetMapping Name="tb_DireccionReporte">
             <EntityTypeMapping TypeName="SIICOPModel.tb_DireccionReporte">
               <MappingFragment StoreEntitySet="tb_DireccionReporte">
+                <ScalarProperty Name="ColoniaPrioridadID" ColumnName="ColoniaPrioridadID" />
                 <ScalarProperty Name="programa_istmo" ColumnName="programa_istmo" />
                 <ScalarProperty Name="mpio_indigena" ColumnName="mpio_indigena" />
                 <ScalarProperty Name="col_prioritario" ColumnName="col_prioritario" />
@@ -5684,6 +5712,9 @@ advertencia 6002: La tabla o vista 'SIICOP.dbo.Wv_TotalSubprogramas' no tiene de
           <EntitySetMapping Name="Colonias">
             <EntityTypeMapping TypeName="SIICOPModel.Colonias">
               <MappingFragment StoreEntitySet="Colonias">
+                <ScalarProperty Name="UsuarioBorrado" ColumnName="UsuarioBorrado" />
+                <ScalarProperty Name="FechaBorrado" ColumnName="FechaBorrado" />
+                <ScalarProperty Name="Borrado" ColumnName="Borrado" />
                 <ScalarProperty Name="prioritario" ColumnName="prioritario" />
                 <ScalarProperty Name="MunicipioID" ColumnName="MunicipioID" />
                 <ScalarProperty Name="colonia" ColumnName="colonia" />
@@ -5721,6 +5752,7 @@ advertencia 6002: La tabla o vista 'SIICOP.dbo.Wv_TotalSubprogramas' no tiene de
           <EntitySetMapping Name="TB_DatosGralReporte">
             <EntityTypeMapping TypeName="SIICOPModel.TB_DatosGralReporte">
               <MappingFragment StoreEntitySet="TB_DatosGralReporte">
+                <ScalarProperty Name="LugarActividad" ColumnName="LugarActividad" />
                 <ScalarProperty Name="NumAcciones" ColumnName="NumAcciones" />
                 <ScalarProperty Name="IndicadorId" ColumnName="IndicadorId" />
                 <ScalarProperty Name="ResponsabilidadId" ColumnName="ResponsabilidadId" />
@@ -5824,6 +5856,7 @@ advertencia 6002: La tabla o vista 'SIICOP.dbo.Wv_TotalSubprogramas' no tiene de
           <EntitySetMapping Name="tb_Reporte_Diario">
             <EntityTypeMapping TypeName="SIICOPModel.tb_Reporte_Diario">
               <MappingFragment StoreEntitySet="tb_Reporte_Diario">
+                <ScalarProperty Name="comision" ColumnName="comision" />
                 <ScalarProperty Name="idReportreFOL" ColumnName="idReportreFOL" />
                 <ScalarProperty Name="FolioActividad" ColumnName="FolioActividad" />
                 <ScalarProperty Name="DelegacionOcoonurbacion" ColumnName="DelegacionOcoonurbacion" />
@@ -5960,6 +5993,9 @@ advertencia 6002: La tabla o vista 'SIICOP.dbo.Wv_TotalSubprogramas' no tiene de
           <EntitySetMapping Name="Wv_DatosReportesHistorico">
             <EntityTypeMapping TypeName="SIICOPModel.Wv_DatosReportesHistorico">
               <MappingFragment StoreEntitySet="Wv_DatosReportesHistorico">
+                <ScalarProperty Name="ColoniaPrioridadID" ColumnName="ColoniaPrioridadID" />
+                <ScalarProperty Name="LugarActividad" ColumnName="LugarActividad" />
+                <ScalarProperty Name="comision" ColumnName="comision" />
                 <ScalarProperty Name="DescripcionIndicador" ColumnName="DescripcionIndicador" />
                 <ScalarProperty Name="DescripcionResponsabilidad" ColumnName="DescripcionResponsabilidad" />
                 <ScalarProperty Name="IndicadorId" ColumnName="IndicadorId" />

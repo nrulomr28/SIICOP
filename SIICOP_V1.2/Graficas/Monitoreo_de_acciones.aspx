@@ -1,7 +1,6 @@
 ﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Monitoreo_de_acciones.aspx.cs" Inherits="SIICOP_V1._2.Graficas.Monitoreo_de_acciones" %>
 
 <%@ Register Assembly="Microsoft.ReportViewer.WebForms, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845dcd8080cc91" Namespace="Microsoft.Reporting.WebForms" TagPrefix="rsweb" %>
-
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
     <link href="../Content/StyleResultados.css" rel="stylesheet" />
     <div class="container">
@@ -34,8 +33,7 @@
                 </div>
             </div>
         </div>
-        <br />
-     
+        <br />     
     </div>
     <div class="container-fluid">
            <div class="row" id="Resultados" runat="server" visible="false">
@@ -48,7 +46,6 @@
     <div class="modal fade" id="exampleModalValidador" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content">
-
                 <div class="modal-body">
                     <div class="container-fluid">
                         <div class="row">
@@ -67,7 +64,6 @@
                     <button type="button" class="btn btn-danger" data-dismiss="modal">
                         <span class="glyphicon glyphicon-floppy-remove" aria-hidden="true"></span>
                         Cancelar</button>
-
                 </div>
             </div>
         </div>
@@ -77,6 +73,5 @@
             $('#exampleModalValidador').modal();
             return false;
         }
-
     </script>
 </asp:Content>

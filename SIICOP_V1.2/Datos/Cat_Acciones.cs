@@ -25,6 +25,7 @@ namespace SIICOP_V1._2.Datos
         public string AccionesNombre { get; set; }
         public Nullable<int> subprogramaId { get; set; }
         public Nullable<int> IdPrograma { get; set; }
+        public Nullable<bool> activo { get; set; }
     
         public virtual TB_subprograma TB_subprograma { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

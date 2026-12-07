@@ -94,5 +94,8 @@ namespace SIICOP_V1._2.Datos
         public Nullable<int> IndicadorId { get; set; }
         public string DescripcionResponsabilidad { get; set; }
         public string DescripcionIndicador { get; set; }
+        public string comision { get; set; }
+        public string LugarActividad { get; set; }
+        public Nullable<int> ColoniaPrioridadID { get; set; }
     }
 }
